@@ -2502,6 +2502,16 @@ nav a { transition: background .25s, color .25s, border-color .25s; }
 .wa-avatar { background: var(--wa-avatar); color: var(--wa-on-accent); }
 /* The search pill supplies the background; the shared input rule above would paint a box inside it. */
 .wa .wa-search input { background-color: transparent !important; color: inherit !important; }
+.wa input.wa-input, .wa select.wa-input { background-color: var(--wa-panel) !important; color: var(--wa-text) !important; }
+.wa input.wa-search { background-color: var(--wa-bar) !important; color: var(--wa-text) !important; }
+/* Workspace phone frame: the pages fill it, and the bottom bar hides while a chat or contact screen is open. */
+.wa-phone .wa { height: 100%; max-height: none; max-width: none; border: 0; border-radius: 0; box-shadow: none; }
+.wa-phone:has([data-chat-open]) .wa-nav { display: none; }
+.wa-nav { background: var(--wa-panel); border-top: 1px solid var(--wa-line); color: var(--wa-text); }
+.wa-nav-on .wa-nav-pill { background: color-mix(in srgb, var(--wa-accent) 22%, transparent); color: var(--wa-accent); }
+.wa-menu { background: var(--wa-bar); color: var(--wa-text); }
+.wa-menu > :hover { background: var(--wa-active); }
+.wa-ring { outline: 2px solid var(--wa-accent); outline-offset: 2px; }
 .wa-chip { background: var(--wa-bar); color: var(--wa-muted); }
 .wa-chip-on { background: color-mix(in srgb, var(--wa-accent) 22%, transparent); color: var(--wa-accent); }
 .wa-row { border-bottom: 1px solid var(--wa-line); transition: background-color .15s; }

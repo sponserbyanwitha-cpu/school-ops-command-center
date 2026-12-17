@@ -79,6 +79,7 @@ import { Route as WorkspaceChatsRouteImport } from './routes/workspace.chats'
 import { Route as WorkspaceCommunityRouteImport } from './routes/workspace.community'
 import { Route as WorkspaceLeaveRequestsRouteImport } from './routes/workspace.leave-requests'
 import { Route as WorkspaceMeetingsRouteImport } from './routes/workspace.meetings'
+import { Route as WorkspaceUpdatesRouteImport } from './routes/workspace.updates'
 import { Route as WorkspaceVideoConferenceRouteImport } from './routes/workspace.video-conference'
 import { Route as AcademicNotesIndexRouteImport } from './routes/academic.notes.index'
 import { Route as AcademicNotesModuleIdRouteImport } from './routes/academic.notes.$moduleId'
@@ -445,6 +446,11 @@ const WorkspaceMeetingsRoute = WorkspaceMeetingsRouteImport.update({
   path: '/meetings',
   getParentRoute: () => WorkspaceRoute,
 } as any)
+const WorkspaceUpdatesRoute = WorkspaceUpdatesRouteImport.update({
+  id: '/updates',
+  path: '/updates',
+  getParentRoute: () => WorkspaceRoute,
+} as any)
 const WorkspaceVideoConferenceRoute =
   WorkspaceVideoConferenceRouteImport.update({
     id: '/video-conference',
@@ -587,6 +593,7 @@ export interface FileRoutesByFullPath {
   '/workspace/community': typeof WorkspaceCommunityRoute
   '/workspace/leave-requests': typeof WorkspaceLeaveRequestsRoute
   '/workspace/meetings': typeof WorkspaceMeetingsRoute
+  '/workspace/updates': typeof WorkspaceUpdatesRoute
   '/workspace/video-conference': typeof WorkspaceVideoConferenceRoute
   '/academic/': typeof AcademicIndexRoute
   '/admin/': typeof AdminIndexRoute
@@ -663,6 +670,7 @@ export interface FileRoutesByTo {
   '/workspace/community': typeof WorkspaceCommunityRoute
   '/workspace/leave-requests': typeof WorkspaceLeaveRequestsRoute
   '/workspace/meetings': typeof WorkspaceMeetingsRoute
+  '/workspace/updates': typeof WorkspaceUpdatesRoute
   '/workspace/video-conference': typeof WorkspaceVideoConferenceRoute
   '/academic': typeof AcademicIndexRoute
   '/admin': typeof AdminIndexRoute
@@ -750,6 +758,7 @@ export interface FileRoutesById {
   '/workspace/community': typeof WorkspaceCommunityRoute
   '/workspace/leave-requests': typeof WorkspaceLeaveRequestsRoute
   '/workspace/meetings': typeof WorkspaceMeetingsRoute
+  '/workspace/updates': typeof WorkspaceUpdatesRoute
   '/workspace/video-conference': typeof WorkspaceVideoConferenceRoute
   '/academic/': typeof AcademicIndexRoute
   '/admin/': typeof AdminIndexRoute
@@ -838,6 +847,7 @@ export interface FileRouteTypes {
     | '/workspace/community'
     | '/workspace/leave-requests'
     | '/workspace/meetings'
+    | '/workspace/updates'
     | '/workspace/video-conference'
     | '/academic/'
     | '/admin/'
@@ -914,6 +924,7 @@ export interface FileRouteTypes {
     | '/workspace/community'
     | '/workspace/leave-requests'
     | '/workspace/meetings'
+    | '/workspace/updates'
     | '/workspace/video-conference'
     | '/academic'
     | '/admin'
@@ -1000,6 +1011,7 @@ export interface FileRouteTypes {
     | '/workspace/community'
     | '/workspace/leave-requests'
     | '/workspace/meetings'
+    | '/workspace/updates'
     | '/workspace/video-conference'
     | '/academic/'
     | '/admin/'
@@ -1530,6 +1542,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkspaceMeetingsRouteImport
       parentRoute: typeof WorkspaceRoute
     }
+    '/workspace/updates': {
+      id: '/workspace/updates'
+      path: '/updates'
+      fullPath: '/workspace/updates'
+      preLoaderRoute: typeof WorkspaceUpdatesRouteImport
+      parentRoute: typeof WorkspaceRoute
+    }
     '/workspace/video-conference': {
       id: '/workspace/video-conference'
       path: '/video-conference'
@@ -1854,6 +1873,7 @@ interface WorkspaceRouteChildren {
   WorkspaceCommunityRoute: typeof WorkspaceCommunityRoute
   WorkspaceLeaveRequestsRoute: typeof WorkspaceLeaveRequestsRoute
   WorkspaceMeetingsRoute: typeof WorkspaceMeetingsRoute
+  WorkspaceUpdatesRoute: typeof WorkspaceUpdatesRoute
   WorkspaceVideoConferenceRoute: typeof WorkspaceVideoConferenceRoute
   WorkspaceIndexRoute: typeof WorkspaceIndexRoute
 }
@@ -1863,6 +1883,7 @@ const WorkspaceRouteChildren: WorkspaceRouteChildren = {
   WorkspaceCommunityRoute: WorkspaceCommunityRoute,
   WorkspaceLeaveRequestsRoute: WorkspaceLeaveRequestsRoute,
   WorkspaceMeetingsRoute: WorkspaceMeetingsRoute,
+  WorkspaceUpdatesRoute: WorkspaceUpdatesRoute,
   WorkspaceVideoConferenceRoute: WorkspaceVideoConferenceRoute,
   WorkspaceIndexRoute: WorkspaceIndexRoute,
 }

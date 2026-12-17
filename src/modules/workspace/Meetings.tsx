@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { CalendarDays, Clock3, Plus, Users, Video, X } from "lucide-react";
+import { CalendarDays, Plus, Video, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -29,46 +29,31 @@ export function Meetings() {
   }
 
   return (
-    <div className="space-y-5">
-      <section className="flex flex-col gap-4 rounded-2xl border border-border bg-card/85 p-5 shadow-card sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3">
-          <span className="grid size-11 place-items-center rounded-xl bg-primary/10 text-primary"><CalendarDays className="size-5" /></span>
-          <div>
-            <h2 className="text-lg font-bold">Meetings</h2>
-            <p className="text-sm text-muted-foreground">{scheduledCount} scheduled · Plan your team's next conversation.</p>
-          </div>
-        </div>
-        <Button onClick={() => setOpen(true)}><Plus />Schedule meeting</Button>
-      </section>
-
-      <div className="grid gap-4 lg:grid-cols-2">
+    <section aria-labelledby="calls-title" className="relative flex h-full flex-col">
+      <div className="shrink-0 px-4 pt-4 pb-2">
+        <h2 id="calls-title" className="text-2xl font-bold">Calls</h2>
+        <p className="wa-muted text-xs">{scheduledCount} scheduled video meetings</p>
+      </div>
+      <div className="min-h-0 flex-1 overflow-y-auto pb-20">
         {sorted.map((meeting) => (
-          <article key={meeting.id} className="rounded-2xl border border-border bg-card/85 p-5 shadow-card">
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex min-w-0 items-start gap-3">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-secondary text-primary"><Video className="size-5" /></span>
-                <div className="min-w-0">
-                  <h3 className="font-bold leading-5">{meeting.title}</h3>
-                  <p className="mt-1 text-xs text-muted-foreground">Room: {meeting.room}</p>
-                </div>
-              </div>
-              <span className={meeting.status === "scheduled" ? "rounded-full bg-success/10 px-2.5 py-1 text-[11px] font-semibold text-success" : "rounded-full bg-secondary px-2.5 py-1 text-[11px] font-semibold text-muted-foreground"}>{meeting.status === "scheduled" ? "Scheduled" : "Cancelled"}</span>
-            </div>
-            <div className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
-              <p className="flex items-center gap-2 text-muted-foreground"><CalendarDays className="size-4 text-primary" />{formatMeetingDate(meeting.date)}</p>
-              <p className="flex items-center gap-2 text-muted-foreground"><Clock3 className="size-4 text-primary" />{formatMeetingTime(meeting.time)} · {meeting.duration}</p>
-              <p className="flex items-center gap-2 text-muted-foreground sm:col-span-2"><Users className="size-4 text-primary" />{meeting.attendees}</p>
+          <article key={meeting.id} className="wa-row flex items-center gap-3 px-4 py-3">
+            <span className="wa-avatar grid size-12 shrink-0 place-items-center rounded-full"><Video className="size-5" /></span>
+            <div className="min-w-0 flex-1">
+              <h3 className={meeting.status === "scheduled" ? "truncate text-[15px] font-medium" : "wa-muted truncate text-[15px] font-medium line-through"}>{meeting.title}</h3>
+              <p className="wa-muted truncate text-sm">{formatMeetingDate(meeting.date)}, {formatMeetingTime(meeting.time)} · {meeting.duration}</p>
+              <p className="wa-muted truncate text-xs">{meeting.status === "scheduled" ? meeting.attendees : "Cancelled"}</p>
             </div>
             {meeting.status === "scheduled" && (
-              <div className="mt-5 flex flex-wrap gap-2 border-t border-border pt-4">
-                <Button asChild><Link to="/workspace/video-conference" search={{ room: meeting.room }}><Video />Join meeting</Link></Button>
-                <Button variant="outline" onClick={() => cancelMeeting(meeting.id)}><X />Cancel</Button>
-              </div>
+              <>
+                <Link to="/workspace/video-conference" search={{ room: meeting.room }} aria-label={`Join ${meeting.title}`} className="wa-accent-text grid size-10 shrink-0 place-items-center rounded-full"><Video className="size-5" /></Link>
+                <button type="button" onClick={() => cancelMeeting(meeting.id)} aria-label={`Cancel ${meeting.title}`} className="wa-muted grid size-10 shrink-0 place-items-center rounded-full"><X className="size-5" /></button>
+              </>
             )}
           </article>
         ))}
+        {meetings.length === 0 && <p className="wa-muted p-8 text-center text-sm">No meetings yet. Schedule your first team meeting.</p>}
       </div>
-      {meetings.length === 0 && <div className="rounded-2xl border border-dashed border-border p-12 text-center text-sm text-muted-foreground">No meetings yet. Schedule your first team meeting.</div>}
+      <button type="button" aria-label="Schedule meeting" onClick={() => setOpen(true)} className="wa-accent absolute right-4 bottom-4 grid size-14 place-items-center rounded-2xl shadow-lg"><Plus className="size-6" /></button>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-xl">
@@ -103,6 +88,6 @@ export function Meetings() {
           </form>
         </DialogContent>
       </Dialog>
-    </div>
+    </section>
   );
 }

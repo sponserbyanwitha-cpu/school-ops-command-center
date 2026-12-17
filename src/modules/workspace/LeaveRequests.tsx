@@ -41,7 +41,7 @@ export function LeaveRequests() {
 
   return (
     <div className="space-y-5">
-      <section className="flex flex-col gap-4 rounded-2xl border border-border bg-card/85 p-5 shadow-card sm:flex-row sm:items-center sm:justify-between">
+      <section className="flex flex-col gap-4 rounded-2xl border border-border bg-card/85 p-5 shadow-card">
         <div className="flex items-center gap-3">
           <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><CalendarOff className="size-5" /></span>
           <div className="min-w-0">

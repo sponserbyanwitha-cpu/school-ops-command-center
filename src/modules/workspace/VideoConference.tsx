@@ -69,16 +69,16 @@ export function VideoConference() {
   }
 
   return (
-    <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
+    <div className="grid items-start gap-3">
       <section aria-labelledby="video-title" className="overflow-hidden rounded-2xl border border-border bg-card/85 shadow-card">
-        <div className="flex flex-col gap-3 border-b border-border p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-b border-border p-4">
           <div>
             <h2 id="video-title" className="text-lg font-bold">Video Conference</h2>
             <p className="mt-1 text-sm text-muted-foreground">Room: <span className="font-semibold text-foreground">{roomCode || "staff-room"}</span></p>
           </div>
           <span className="inline-flex w-fit items-center gap-2 rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-muted-foreground"><ShieldCheck className="size-3.5" /> Device preview only</span>
         </div>
-        <div className="relative m-4 flex aspect-video items-center justify-center overflow-hidden rounded-2xl bg-secondary sm:m-5">
+        <div className="relative m-4 flex min-h-64 items-center justify-center overflow-hidden rounded-2xl bg-secondary">
           <video ref={videoRef} autoPlay playsInline muted aria-label="Your camera preview" className={cn("size-full object-cover", !stream && "hidden")} />
           {!stream && (
             <div className="p-8 text-center">
@@ -98,7 +98,7 @@ export function VideoConference() {
         </div>
       </section>
 
-      <aside className="space-y-5">
+      <aside className="space-y-3">
         <section className="rounded-2xl border border-border bg-card/85 p-5 shadow-card">
           <h2 className="font-bold">Meeting room</h2>
           <p className="mt-1 text-xs leading-5 text-muted-foreground">Use the room code from a scheduled meeting or enter your own.</p>

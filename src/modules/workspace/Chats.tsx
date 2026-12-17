@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, AtSign, Check, CheckCheck, ChevronRight, FileText, Image as ImageIcon, Lock, MessageSquarePlus, Plus, Star, Search, Send, Smile, UserRound, Users } from "lucide-react";
+import { ArrowLeft, AtSign, Check, CheckCheck, ChevronRight, FileText, Image as ImageIcon, Lock, MessageSquarePlus, MoreVertical, Plus, Star, Search, Send, Smile, UserRound, Users } from "lucide-react";
 import { useCloudState } from "@/lib/cloud-state";
 import { cn } from "@/lib/utils";
 import { chatFilters, contacts, filterConversations, formatFileSize, makeGroup, type ChatFilter, hrServices, initialConversations, initials, mentionMenu, openChat, removedConversationIds, type Attachment, type Contact } from "./data";
@@ -17,6 +17,7 @@ export function Chats() {
   const [tab, setTab] = useState<"chats" | "contacts" | "group">("chats");
   const [filter, setFilter] = useState<ChatFilter>("All");
   const [open, setOpen] = useState(false);
+  const [more, setMore] = useState(false);
   const [groupName, setGroupName] = useState("");
   const [groupMembers, setGroupMembers] = useState<string[]>([]);
   const [attach, setAttach] = useState<"closed" | "menu" | "contacts">("closed");
@@ -108,11 +109,19 @@ export function Chats() {
   const shownContacts = contacts.filter((contact) => contact.name.toLowerCase().includes(search)).sort((a, b) => a.name.localeCompare(b.name));
 
   return (
-    <section aria-labelledby="chats-title" className="wa relative mx-auto flex h-[720px] max-h-[85vh] w-full max-w-[440px] flex-col overflow-hidden rounded-3xl border shadow-card">
+    <section aria-labelledby="chats-title" data-chat-open={open || tab !== "chats" ? "" : undefined} className="wa relative mx-auto flex h-[720px] max-h-[85vh] w-full max-w-[440px] flex-col overflow-hidden rounded-3xl border shadow-card">
       <aside className={cn("wa-list relative min-h-0 flex-1 flex-col", open ? "hidden" : "flex")}>
         {tab === "chats" ? (
-          <div className="flex items-center px-4 pt-4 pb-1">
+          <div className="relative flex items-center justify-between px-4 pt-4 pb-1">
             <h2 id="chats-title" className="wa-accent-text text-2xl font-bold">Chats</h2>
+            <button type="button" aria-label="More options" aria-expanded={more} onClick={() => setMore(!more)} className="grid size-9 place-items-center rounded-full"><MoreVertical className="size-5" /></button>
+            {more && (
+              <div role="menu" aria-label="More options" className="wa-menu absolute top-12 right-3 z-10 w-48 overflow-hidden rounded-xl py-1 shadow-lg">
+                <button type="button" role="menuitem" onClick={() => { setMore(false); setTab("group"); }} className="block w-full px-4 py-2.5 text-left text-sm">New group</button>
+                <Link to="/workspace/leave-requests" role="menuitem" className="block px-4 py-2.5 text-sm">Leave request</Link>
+                <Link to="/hr" role="menuitem" className="block px-4 py-2.5 text-sm">HR services</Link>
+              </div>
+            )}
           </div>
         ) : (
           <div className="wa-bar flex items-center gap-4 px-4 py-3">

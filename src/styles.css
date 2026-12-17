@@ -2500,6 +2500,8 @@ nav a { transition: background .25s, color .25s, border-color .25s; }
 .wa-list .wa-search { background: var(--wa-bar); }
 .wa-search input::placeholder, .wa-input::placeholder { color: var(--wa-muted); }
 .wa-avatar { background: var(--wa-avatar); color: var(--wa-on-accent); }
+/* The search pill supplies the background; the shared input rule above would paint a box inside it. */
+.wa .wa-search input { background-color: transparent !important; color: inherit !important; }
 .wa-chip { background: var(--wa-bar); color: var(--wa-muted); }
 .wa-chip-on { background: color-mix(in srgb, var(--wa-accent) 22%, transparent); color: var(--wa-accent); }
 .wa-row { border-bottom: 1px solid var(--wa-line); transition: background-color .15s; }

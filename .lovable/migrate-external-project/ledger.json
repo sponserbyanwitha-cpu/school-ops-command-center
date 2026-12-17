@@ -1,0 +1,104 @@
+{
+  "source": "code-archive",
+  "artifact": "project-revival-main.zip",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "Lovable TanStack Start school suite (Manager Edu): 84 route files; admission, finance, admin, academic, HR, directors, compliance, workspace",
+      "outcome": "All 84 route files and every module imported; 26 pages across all modules load in the browser with 0 errors",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "schema",
+      "source": "No database; browser localStorage stores (src/lib/local-app-state.ts and module stores)",
+      "outcome": "Browser-local storage preserved; a new agent was saved and read back after reload",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "records",
+      "source": "Demo rows in code; no export of browser-saved records in archive",
+      "outcome": "Demo rows preserved; records saved in the original browser are not in the archive",
+      "status": "pending",
+      "next_action": "User exports saved records from the original app, or skips"
+    },
+    {
+      "capability": "auth_identities",
+      "source": "No sign-in or user store in source",
+      "outcome": "No sign-in, user store or identity code in source call sites; nothing to migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "authorization",
+      "source": "No access boundaries; prototype roles only",
+      "outcome": "Source has no access boundaries; behaviour preserved. Not suitable for private shared use as is",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "uploaded_file_bytes",
+      "source": "3 logo asset pointers owned by another project; sample documents and favicon in public/",
+      "outcome": "3 logos recovered from the original project and re-hosted as this project's assets; sample documents and favicon copied; logo renders",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "external_providers",
+      "source": "Browser OCR (tesseract.js), PDF (pdfjs, jspdf), spreadsheets (xlsx), Google Fonts, mailto/WhatsApp links, remote demo images",
+      "outcome": "OCR, PDF and spreadsheet libraries installed; Google Fonts, mailto and WhatsApp links preserved; no keys required. PDF/OCR tests fail as in the source",
+      "status": "pending",
+      "next_action": "Check PDF/OCR extraction with a real bank statement"
+    },
+    {
+      "capability": "public_endpoints",
+      "source": "No API routes",
+      "outcome": "none detected",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "callbacks",
+      "source": "No OAuth callbacks",
+      "outcome": "none detected",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "webhooks",
+      "source": "No webhook handlers",
+      "outcome": "none detected",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "schedules",
+      "source": "No cron jobs; in-app class scheduling only",
+      "outcome": "none detected",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "secrets",
+      "source": "Two optional non-secret VITE_ values with defaults",
+      "outcome": "no private credentials required",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "cutover",
+      "source": "No domain or external callers in archive",
+      "outcome": "Not published",
+      "status": "pending",
+      "next_action": "Publish after user review"
+    },
+    {
+      "capability": "verification",
+      "source": "Target preview and source tests",
+      "outcome": "Build OK; 26 pages load with 0 browser errors; logo renders; 3 phone pages fit 390px; agent save survives reload. Source suite: 281 passed, 22 failed in 7 files, the same count the source recorded for itself",
+      "status": "pending",
+      "next_action": "User decides whether to fix the 22 pre-existing test failures"
+    }
+  ]
+}

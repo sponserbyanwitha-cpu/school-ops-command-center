@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Imported application
+- Keep the template's pinned TanStack packages and src/server.ts when merging imported code, to stay compatible with hosting.
+- tsconfig keeps strict mode but turns off noUncheckedIndexedAccess, noPropertyAccessFromIndexSignature and exactOptionalPropertyTypes, because the imported suite was written without them.
+- zod stays on v3, because the imported forms and schemas use the v3 API.
+- All app data is browser-local (localStorage) and there is no sign-in; prototype roles are not access boundaries.
+- Images are Lovable asset pointers in src/assets owned by this project; never copy pointers from another project, their URLs do not resolve here.

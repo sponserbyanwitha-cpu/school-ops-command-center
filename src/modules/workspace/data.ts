@@ -56,6 +56,17 @@ export function filterConversations(all: Conversation[], filter: ChatFilter): Co
   return all;
 }
 
+/** The chat list, as WhatsApp keeps it: a chat with a person appears only once it has a message; groups always do. */
+export function listedConversations(all: Conversation[]): Conversation[] {
+  return all.filter((conversation) => conversation.messages.length > 0 || conversation.group === true);
+}
+
+/** Moves a chat to the top of the list, as the newest message does. */
+export function bumpConversation(all: Conversation[], id: string): Conversation[] {
+  const hit = all.find((conversation) => conversation.id === id);
+  return hit ? [hit, ...all.filter((conversation) => conversation.id !== id)] : all;
+}
+
 /** A new group chat with the chosen contacts; members counts you as well. */
 export function makeGroup(name: string, members: Contact[]): Conversation {
   return {

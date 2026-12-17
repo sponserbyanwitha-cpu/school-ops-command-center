@@ -2516,6 +2516,9 @@ nav a { transition: background .25s, color .25s, border-color .25s; }
 .wa-chip-on { background: color-mix(in srgb, var(--wa-accent) 22%, transparent); color: var(--wa-accent); }
 .wa-row { border-bottom: 1px solid var(--wa-line); transition: background-color .15s; }
 .wa-row:hover { background: var(--wa-hover); }
+.wa-chat { transition: background-color .15s; }
+.wa-chat:hover, .wa-chat:active { background: var(--wa-hover); }
+.wa-list .wa-row { border-bottom: 0; }
 .wa-row-active, .wa-row-active:hover { background: var(--wa-active); }
 .wa-wall {
   background-color: var(--wa-wall);

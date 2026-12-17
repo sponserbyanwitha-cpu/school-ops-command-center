@@ -3,9 +3,14 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, AtSign, Check, CheckCheck, ChevronRight, FileText, Image as ImageIcon, Lock, MessageSquarePlus, MoreVertical, Plus, Star, Search, Send, Smile, UserRound, Users } from "lucide-react";
 import { useCloudState } from "@/lib/cloud-state";
 import { cn } from "@/lib/utils";
-import { chatFilters, contacts, filterConversations, formatFileSize, makeGroup, type ChatFilter, hrServices, initialConversations, initials, mentionMenu, openChat, removedConversationIds, type Attachment, type Contact } from "./data";
+import { bumpConversation, listedConversations, chatFilters, contacts, filterConversations, formatFileSize, makeGroup, type ChatFilter, hrServices, initialConversations, initials, mentionMenu, openChat, removedConversationIds, type Attachment, type Contact } from "./data";
 
 const attachmentIcons = { document: FileText, photo: ImageIcon, contact: UserRound };
+function Avatar({ group, className }: { group?: boolean | undefined; className: string }) {
+  const Icon = group ? Users : UserRound;
+  return <span aria-hidden="true" className={cn("wa-avatar grid shrink-0 place-items-center overflow-hidden rounded-full", className)}><Icon className="size-[62%] fill-current" strokeWidth={0} /></span>;
+}
+
 const attachmentLabels = { document: "Document", photo: "Photo", contact: "Contact" };
 
 export function Chats() {
@@ -27,7 +32,7 @@ export function Chats() {
 
   const filtered = useMemo(() => {
     const search = query.trim().toLowerCase();
-    return filterConversations(conversations, filter).filter((conversation) => conversation.name.toLowerCase().includes(search));
+    return filterConversations(listedConversations(conversations), filter).filter((conversation) => conversation.name.toLowerCase().includes(search));
   }, [conversations, query, filter]);
   const active = conversations.find((conversation) => conversation.id === selectedId) ?? conversations[0];
   const messageCount = active?.messages.length ?? 0;
@@ -48,10 +53,10 @@ export function Chats() {
   function push(body: string, attachment?: Attachment) {
     if (!active) return;
     const time = new Intl.DateTimeFormat("en", { hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
-    setConversations((all) => all.map((conversation) => conversation.id === active.id ? {
+    setConversations((all) => bumpConversation(all.map((conversation) => conversation.id === active.id ? {
       ...conversation,
       messages: [...conversation.messages, { id: `message-${Date.now()}`, author: "You", body, time, own: true, ...(attachment ? { attachment } : {}) }],
-    } : conversation));
+    } : conversation), active.id));
   }
 
   function sendMessage(event: FormEvent) {
@@ -104,7 +109,7 @@ export function Chats() {
     setConversations((all) => all.map((conversation) => conversation.id === id ? { ...conversation, favourite: !conversation.favourite } : conversation));
   }
 
-  const unreadCount = conversations.filter((conversation) => conversation.unread > 0).length;
+  const unreadCount = listedConversations(conversations).filter((conversation) => conversation.unread > 0).length;
   const search = query.trim().toLowerCase();
   const shownContacts = contacts.filter((contact) => contact.name.toLowerCase().includes(search)).sort((a, b) => a.name.localeCompare(b.name));
 
@@ -146,24 +151,30 @@ export function Chats() {
         <div className="min-h-0 flex-1 overflow-y-auto pb-20">
           {tab === "chats" && filtered.map((conversation) => {
             const lastMessage = conversation.messages[conversation.messages.length - 1];
+            const PreviewIcon = lastMessage?.attachment ? attachmentIcons[lastMessage.attachment.kind] : null;
+            const preview = lastMessage?.attachment ? (lastMessage.attachment.kind === "photo" ? "Photo" : lastMessage.attachment.name) : lastMessage?.body ?? "You created this group";
             return (
-              <button key={conversation.id} type="button" onClick={() => selectConversation(conversation.id)} aria-current={active?.id === conversation.id ? "true" : undefined} className={cn("wa-row flex w-full items-center gap-3 px-3 py-3 text-left", active?.id === conversation.id && "wa-row-active")}>
-                <span className="wa-avatar grid size-12 shrink-0 place-items-center rounded-full text-sm font-semibold">{initials(conversation.name)}</span>
-                <span className="wa-row-text min-w-0 flex-1">
+              <button key={conversation.id} type="button" onClick={() => selectConversation(conversation.id)} className="wa-chat flex w-full items-center gap-3.5 px-4 py-2.5 text-left">
+                <Avatar group={conversation.group} className="size-[52px]" />
+                <span className="min-w-0 flex-1">
                   <span className="flex items-baseline gap-2">
-                    <span className="min-w-0 flex-1 truncate text-[15px] font-medium">{conversation.name}</span>
+                    <span className="min-w-0 flex-1 truncate text-[17px] font-semibold leading-6">{conversation.name}</span>
                     <span className={cn("shrink-0 text-xs", conversation.unread > 0 ? "wa-accent-text font-semibold" : "wa-muted")}>{lastMessage?.time}</span>
                   </span>
-                  <span className="mt-0.5 flex items-center gap-1.5">
-                    {lastMessage?.own && <CheckCheck className="wa-tick size-4 shrink-0" />}
-                    <span className="wa-muted min-w-0 flex-1 truncate text-sm">{lastMessage?.body ?? "No messages yet"}</span>
+                  <span className="mt-0.5 flex items-center gap-1">
+                    {lastMessage?.own && <CheckCheck aria-label="Read" className="wa-tick size-[18px] shrink-0" />}
+                    {conversation.group && lastMessage && !lastMessage.own && <span className="wa-muted shrink-0 text-sm">{lastMessage.author.split(" ")[0]}:</span>}
+                    {PreviewIcon && <PreviewIcon className="wa-muted size-4 shrink-0" />}
+                    <span className="wa-muted min-w-0 flex-1 truncate text-sm">{preview}</span>
+                    {conversation.favourite && <Star aria-label="Favourite" className="wa-muted size-3.5 shrink-0 fill-current" />}
                     {conversation.unread > 0 && <span className="wa-accent grid h-5 min-w-5 shrink-0 place-items-center rounded-full px-1.5 text-[11px] font-bold">{conversation.unread}</span>}
                   </span>
                 </span>
               </button>
             );
           })}
-          {tab === "chats" && filtered.length === 0 && <p className="wa-muted p-5 text-center text-sm">{search || filter === "All" ? "No chats found." : `No ${filter.toLowerCase()} chats yet.`}</p>}
+          {tab === "chats" && filtered.length === 0 && <p className="wa-muted p-5 text-center text-sm">{search ? "No chats found." : filter === "All" ? "No chats yet. Tap the green button to start one." : `No ${filter.toLowerCase()} chats yet.`}</p>}
+          {tab === "chats" && filtered.length > 0 && <p className="wa-muted flex items-center justify-center gap-1.5 px-6 pt-5 text-center text-xs"><Lock className="size-3 shrink-0" /> Your messages are saved only in this browser</p>}
           {tab === "contacts" && !search && (
             <button type="button" onClick={() => setTab("group")} className="wa-row flex w-full items-center gap-3 px-3 py-3 text-left">
               <span className="wa-accent grid size-12 shrink-0 place-items-center rounded-full"><Users className="size-5" /></span>
@@ -182,7 +193,7 @@ export function Chats() {
               <div key={contact.id}>
                 {index === 0 && <p className="wa-muted px-4 pt-4 pb-2 text-sm font-medium">Contacts on Manager Edu</p>}
                 <button type="button" onClick={() => tab === "group" ? toggleMember(contact.id) : startChat(contact)} aria-label={tab === "group" ? `Add ${contact.name}` : `Chat with ${contact.name}`} aria-pressed={tab === "group" ? picked : undefined} className="wa-row flex w-full items-center gap-3 px-3 py-3 text-left">
-                  <span className="wa-avatar grid size-12 shrink-0 place-items-center rounded-full text-sm font-semibold">{initials(contact.name)}</span>
+                  <Avatar className="size-12" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[15px] font-medium">{contact.name}</span>
                     <span className="wa-muted block truncate text-sm">{contact.role}</span>
@@ -203,7 +214,7 @@ export function Chats() {
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           <div className="wa-bar flex items-center gap-2 px-2 py-2.5">
             <button type="button" aria-label="Back to chats" onClick={() => setOpen(false)} className="grid size-9 shrink-0 place-items-center rounded-full"><ArrowLeft className="size-5" /></button>
-            <span className="wa-avatar grid size-10 shrink-0 place-items-center rounded-full text-xs font-semibold">{initials(active.name)}</span>
+            <Avatar group={active.group} className="size-10" />
             <div className="min-w-0 flex-1">
               <h3 className="truncate text-base font-semibold leading-tight">{active.name}</h3>
               <p className="wa-muted truncate text-xs">{active.description}</p>

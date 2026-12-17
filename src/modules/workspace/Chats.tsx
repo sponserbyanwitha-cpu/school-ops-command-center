@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { CheckCheck, Lock, MessageCircle, Search, Send, Smile, Users } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { AtSign, CheckCheck, ChevronRight, Lock, MessageCircle, Search, Send, Smile, Users } from "lucide-react";
 import { useCloudState } from "@/lib/cloud-state";
 import { cn } from "@/lib/utils";
-import { initialConversations, initials, removedConversationIds } from "./data";
+import { hrServices, initialConversations, initials, mentionMenu, removedConversationIds } from "./data";
 
 export function Chats() {
   const [stored, setConversations] = useCloudState("workspace.conversations", initialConversations);
@@ -18,6 +19,7 @@ export function Chats() {
   }, [conversations, query]);
   const active = conversations.find((conversation) => conversation.id === selectedId) ?? conversations[0];
   const messageCount = active?.messages.length ?? 0;
+  const menu = mentionMenu(draft);
 
   // Keep the newest message in view, as a messenger does.
   useEffect(() => {
@@ -32,6 +34,7 @@ export function Chats() {
 
   function sendMessage(event: FormEvent) {
     event.preventDefault();
+    if (menu === "mention") return setDraft(draft.replace(/@\w*$/, "@hr"));
     const body = draft.trim();
     if (!body || !active) return;
     const time = new Intl.DateTimeFormat("en", { hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
@@ -110,9 +113,35 @@ export function Chats() {
             })}
             <div ref={endRef} />
           </div>
-          <form onSubmit={sendMessage} className="wa-bar flex items-center gap-2 px-3 py-2.5">
+          <form onSubmit={sendMessage} className="wa-bar relative flex items-center gap-2 px-3 py-2.5">
+            {menu && (
+              <div role="menu" aria-label={menu === "hr" ? "HR services" : "Mention"} className="wa-list absolute bottom-full left-3 right-3 z-10 mb-1 overflow-hidden rounded-xl border shadow-card sm:right-auto sm:w-80">
+                {menu === "mention" ? (
+                  <button type="button" role="menuitem" onClick={() => setDraft(draft.replace(/@\w*$/, "@hr"))} className="wa-row flex w-full items-center gap-3 px-3 py-2.5 text-left">
+                    <span className="wa-accent grid size-8 shrink-0 place-items-center rounded-full"><AtSign className="size-4" /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-medium">@hr</span>
+                      <span className="wa-muted block truncate text-xs">Leave request and other HR services</span>
+                    </span>
+                  </button>
+                ) : (
+                  <>
+                    <p className="wa-muted px-3 pt-2.5 pb-1 text-xs font-semibold uppercase tracking-wide">HR services</p>
+                    {hrServices.map((service) => (
+                      <Link key={service.label} to={service.to} role="menuitem" className="wa-row flex w-full items-center gap-3 px-3 py-2.5 text-left">
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-sm font-medium">{service.label}</span>
+                          <span className="wa-muted block truncate text-xs">{service.hint}</span>
+                        </span>
+                        <ChevronRight className="wa-muted size-4 shrink-0" />
+                      </Link>
+                    ))}
+                  </>
+                )}
+              </div>
+            )}
             <Smile aria-hidden="true" className="wa-muted mx-1 size-6 shrink-0" />
-            <input value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={1000} placeholder="Type a message" aria-label={`Message ${active.name}`} className="wa-input h-10 min-w-0 flex-1 rounded-full px-4 text-sm outline-hidden" />
+            <input value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={1000} placeholder="Type a message, or @ for HR" aria-label={`Message ${active.name}`} className="wa-input h-10 min-w-0 flex-1 rounded-full px-4 text-sm outline-hidden" />
             <button type="submit" disabled={!draft.trim()} aria-label="Send message" className="wa-accent grid size-10 shrink-0 place-items-center rounded-full transition disabled:opacity-50"><Send className="size-4" /></button>
           </form>
         </div>

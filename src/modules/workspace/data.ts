@@ -39,7 +39,7 @@ export type Meeting = {
 };
 
 /** Conversations taken out of the workspace; also hidden when an older saved copy still holds them. */
-export const removedConversationIds = new Set(["leadership", "admissions"]);
+export const removedConversationIds = new Set(["leadership", "admissions", "finance"]);
 
 export type LeaveRequest = {
   id: string;
@@ -50,6 +50,26 @@ export type LeaveRequest = {
   submittedOn: string;
   status: "Pending" | "Withdrawn";
 };
+
+export type HrService = { label: string; hint: string; to: "/workspace/leave-requests" | "/hr" };
+
+/** What typing @hr in a chat message offers. */
+export const hrServices: HrService[] = [
+  { label: "Leave request", hint: "Apply for leave and track it", to: "/workspace/leave-requests" },
+  { label: "Expense claim", hint: "Claim back money you spent for work", to: "/hr" },
+  { label: "Advance salary", hint: "Ask for part of your salary early", to: "/hr" },
+  { label: "Equipment request", hint: "Ask for a laptop or other equipment", to: "/hr" },
+  { label: "Payroll and payslips", hint: "See salary and payroll details", to: "/hr" },
+  { label: "Resignation", hint: "Submit a resignation request", to: "/hr" },
+];
+
+/** Which menu the message box shows: "mention" while an @ is being typed, "hr" once it reads @hr. */
+export function mentionMenu(draft: string): "mention" | "hr" | null {
+  const token = /(?:^|\s)@(\w*)$/.exec(draft)?.[1]?.toLowerCase();
+  if (token === undefined) return null;
+  if (token === "hr") return "hr";
+  return "hr".startsWith(token) ? "mention" : null;
+}
 
 export const leaveTypes = ["Casual leave", "Sick leave", "Earned leave", "Emergency leave", "Unpaid leave"];
 
@@ -62,17 +82,6 @@ export function countLeaveDays(from: string, to: string) {
 }
 
 export const initialConversations: Conversation[] = [
-  {
-    id: "finance",
-    name: "Finance Desk",
-    description: "Fees, receipts and settlements",
-    members: 6,
-    unread: 0,
-    messages: [
-      { id: "fd-1", author: "Karan Mehta", body: "The pending receipts have been reconciled for this week.", time: "Yesterday" },
-      { id: "fd-2", author: "You", body: "Great. Please flag any unmatched bank entries before closing.", time: "Yesterday", own: true },
-    ],
-  },
   {
     id: "priya",
     name: "Priya Nair",

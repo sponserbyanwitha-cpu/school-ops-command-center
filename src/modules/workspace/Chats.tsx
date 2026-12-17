@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, AtSign, Check, CheckCheck, ChevronRight, FileText, Image as ImageIcon, Lock, MessageSquarePlus, MoreVertical, Plus, Star, Search, Send, Smile, UserRound, Users } from "lucide-react";
+import { ArrowLeft, AtSign, Check, CheckCheck, ChevronRight, FileText, Image as ImageIcon, Lock, MessageSquarePlus, MoreVertical, Plus, Star, Search, Send, Smile, UserRound, Users, Video } from "lucide-react";
 import { useCloudState } from "@/lib/cloud-state";
 import { cn } from "@/lib/utils";
 import { bumpConversation, listedConversations, chatFilters, contacts, filterConversations, formatFileSize, makeGroup, type ChatFilter, hrServices, initialConversations, initials, mentionMenu, openChat, removedConversationIds, type Attachment, type Contact } from "./data";
@@ -119,7 +119,10 @@ export function Chats() {
         {tab === "chats" ? (
           <div className="relative flex items-center justify-between px-4 pt-4 pb-1">
             <h2 id="chats-title" className="wa-accent-text text-2xl font-bold">Chats</h2>
-            <button type="button" aria-label="More options" aria-expanded={more} onClick={() => setMore(!more)} className="grid size-9 place-items-center rounded-full"><MoreVertical className="size-5" /></button>
+            <div className="flex items-center gap-1">
+              <Link to="/workspace/meetings" aria-label="Meetings" title="Meetings" className="grid size-9 place-items-center rounded-full"><Video className="size-5" /></Link>
+              <button type="button" aria-label="More options" aria-expanded={more} onClick={() => setMore(!more)} className="grid size-9 place-items-center rounded-full"><MoreVertical className="size-5" /></button>
+            </div>
             {more && (
               <div role="menu" aria-label="More options" className="wa-menu absolute top-12 right-3 z-10 w-48 overflow-hidden rounded-xl py-1 shadow-lg">
                 <button type="button" role="menuitem" onClick={() => { setMore(false); setTab("group"); }} className="block w-full px-4 py-2.5 text-left text-sm">New group</button>

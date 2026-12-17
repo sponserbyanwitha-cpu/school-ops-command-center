@@ -162,7 +162,7 @@ export function Chats() {
                 <span className="min-w-0 flex-1">
                   <span className="flex items-baseline gap-2">
                     <span className="min-w-0 flex-1 truncate text-[17px] font-semibold leading-6">{conversation.name}</span>
-                    <span className={cn("shrink-0 text-xs", conversation.unread > 0 ? "wa-accent-text font-semibold" : "wa-muted")}>{lastMessage?.time}</span>
+                    <span className={cn("shrink-0 text-xs", conversation.unread > 0 ? "wa-alert-text font-semibold" : "wa-muted")}>{lastMessage?.time}</span>
                   </span>
                   <span className="mt-0.5 flex items-center gap-1">
                     {lastMessage?.own && <CheckCheck aria-label="Read" className="wa-tick size-[18px] shrink-0" />}
@@ -170,7 +170,7 @@ export function Chats() {
                     {PreviewIcon && <PreviewIcon className="wa-muted size-4 shrink-0" />}
                     <span className="wa-muted min-w-0 flex-1 truncate text-sm">{preview}</span>
                     {conversation.favourite && <Star aria-label="Favourite" className="wa-muted size-3.5 shrink-0 fill-current" />}
-                    {conversation.unread > 0 && <span className="wa-accent grid h-5 min-w-5 shrink-0 place-items-center rounded-full px-1.5 text-[11px] font-bold">{conversation.unread}</span>}
+                    {conversation.unread > 0 && <span className="wa-alert grid h-5 min-w-5 shrink-0 place-items-center rounded-full px-1.5 text-[11px] font-bold">{conversation.unread}</span>}
                   </span>
                 </span>
               </button>
@@ -222,7 +222,7 @@ export function Chats() {
               <h3 className="truncate text-base font-semibold leading-tight">{active.name}</h3>
               <p className="wa-muted truncate text-xs">{active.description}</p>
             </div>
-            <button type="button" aria-label={active.favourite ? "Remove from favourites" : "Add to favourites"} aria-pressed={active.favourite === true} onClick={() => toggleFavourite(active.id)} className="grid size-9 shrink-0 place-items-center rounded-full"><Star className={cn("size-5", active.favourite ? "fill-amber-400 text-amber-400" : "wa-muted")} /></button>
+            <button type="button" aria-label={active.favourite ? "Remove from favourites" : "Add to favourites"} aria-pressed={active.favourite === true} onClick={() => toggleFavourite(active.id)} className="grid size-9 shrink-0 place-items-center rounded-full"><Star className={cn("size-5", active.favourite ? "wa-alert-text fill-current" : "wa-muted")} /></button>
             <span className="wa-muted inline-flex shrink-0 items-center gap-1.5 text-xs"><Users className="size-4" />{active.members}</span>
           </div>
           <div aria-live="polite" className="wa-wall flex-1 space-y-1.5 overflow-y-auto px-3 py-4">
@@ -287,9 +287,9 @@ export function Chats() {
               <div role="menu" aria-label={attach === "menu" ? "Attach" : "Share a contact"} className="wa-list absolute bottom-full left-3 z-10 mb-1 max-h-72 w-64 overflow-y-auto rounded-xl border shadow-card">
                 {attach === "menu" ? (
                   <>
-                    <button type="button" role="menuitem" onClick={() => documentInput.current?.click()} className="wa-row flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm"><FileText className="size-5 shrink-0 text-violet-500" />Document</button>
-                    <button type="button" role="menuitem" onClick={() => photoInput.current?.click()} className="wa-row flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm"><ImageIcon className="size-5 shrink-0 text-sky-500" />Photos</button>
-                    <button type="button" role="menuitem" onClick={() => setAttach("contacts")} className="wa-row flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm"><UserRound className="size-5 shrink-0 text-emerald-500" />Contact</button>
+                    <button type="button" role="menuitem" onClick={() => documentInput.current?.click()} className="wa-row flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm"><FileText className="size-5 shrink-0 wa-accent-text" />Document</button>
+                    <button type="button" role="menuitem" onClick={() => photoInput.current?.click()} className="wa-row flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm"><ImageIcon className="size-5 shrink-0 wa-alert-text" />Photos</button>
+                    <button type="button" role="menuitem" onClick={() => setAttach("contacts")} className="wa-row flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm"><UserRound className="size-5 shrink-0 wa-accent-text" />Contact</button>
                   </>
                 ) : contacts.map((contact) => (
                   <button key={contact.id} type="button" role="menuitem" onClick={() => sendAttachment({ kind: "contact", name: contact.name, detail: contact.phone })} className="wa-row flex w-full items-center gap-3 px-3 py-2.5 text-left">

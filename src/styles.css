@@ -2466,20 +2466,24 @@ nav a { transition: background .25s, color .25s, border-color .25s; }
 }
 
 /* ===== Workspace chat: messenger look (green accent, wallpaper, tailed bubbles) ===== */
+/* Colours follow the website: blue for actions, red for alerts, on white (light) or black (dark). */
 .wa {
-  --wa-accent: #00a884; --wa-on-accent: #ffffff;
-  --wa-bar: #f0f2f5; --wa-panel: #ffffff; --wa-wall: #efeae2; --wa-dots: rgb(0 0 0 / 0.045);
-  --wa-in: #ffffff; --wa-out: #d9fdd3; --wa-text: #111b21; --wa-muted: #667781;
-  --wa-line: #e9edef; --wa-hover: #f5f6f6; --wa-active: #f0f2f5; --wa-tick: #53bdeb;
-  --wa-note: #ffeecd; --wa-note-text: #54656f; --wa-avatar: #dfe5e7; --wa-author: #06cf9c;
+  --wa-accent: #0a7cff; --wa-on-accent: #ffffff; --wa-alert: #e5252a;
+  --wa-bar: #f4f4f5; --wa-panel: #ffffff; --wa-wall: #f4f4f5; --wa-dots: rgb(0 0 0 / 0.045);
+  --wa-in: #ffffff; --wa-out: #d6e8ff; --wa-text: #0a0a0a; --wa-muted: #6b6b70;
+  --wa-line: #e6e6e8; --wa-hover: #f4f4f5; --wa-active: #ececee; --wa-tick: #0a7cff;
+  --wa-note: #fde8e8; --wa-note-text: #b3161b; --wa-avatar: #c9c9ce; --wa-author: #e5252a;
   background: var(--wa-panel); color: var(--wa-text); border-color: var(--wa-line);
 }
 .dark .wa {
-  --wa-bar: #202c33; --wa-panel: #111b21; --wa-wall: #0b141a; --wa-dots: rgb(255 255 255 / 0.035);
-  --wa-in: #202c33; --wa-out: #005c4b; --wa-text: #e9edef; --wa-muted: #8696a0;
-  --wa-line: #222d34; --wa-hover: #202c33; --wa-active: #2a3942;
-  --wa-note: #182229; --wa-note-text: #ffd279; --wa-avatar: #6a7175;
+  --wa-accent: #0a84ff; --wa-alert: #ff453a;
+  --wa-bar: #111112; --wa-panel: #000000; --wa-wall: #060607; --wa-dots: rgb(255 255 255 / 0.04);
+  --wa-in: #1c1c1e; --wa-out: #0b4f9e; --wa-text: #ffffff; --wa-muted: #9a9aa0;
+  --wa-line: #1f1f21; --wa-hover: #141415; --wa-active: #222224; --wa-tick: #8cc8ff;
+  --wa-note: #2a0f10; --wa-note-text: #ff6b63; --wa-avatar: #48484c; --wa-author: #ff453a;
 }
+.wa-alert { background: var(--wa-alert); color: #ffffff; }
+.wa-alert-text { color: var(--wa-alert); }
 .wa-list { background: var(--wa-panel); border-color: var(--wa-line); }
 .wa-bar { background: var(--wa-bar); }
 .wa-muted { color: var(--wa-muted); }

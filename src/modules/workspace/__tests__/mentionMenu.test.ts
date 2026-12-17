@@ -25,3 +25,13 @@ describe("chat @ mentions", () => {
     expect(initialConversations.map((c) => c.name)).toEqual(["Priya Nair"]);
   });
 });
+
+describe("starting a chat from contacts", () => {
+  it("adds a chat for a new contact and never duplicates an existing one", async () => {
+    const { contacts, openChat } = await import("../data");
+    const neha = contacts.find((contact) => contact.id === "neha")!;
+    const opened = openChat(initialConversations, neha);
+    expect(opened.map((c) => c.name)).toEqual(["Neha Kapoor", "Priya Nair"]);
+    expect(openChat(opened, neha)).toBe(opened);
+  });
+});

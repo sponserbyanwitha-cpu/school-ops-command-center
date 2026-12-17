@@ -4,7 +4,35 @@ export type ChatMessage = {
   body: string;
   time: string;
   own?: boolean;
+  attachment?: Attachment;
 };
+
+/** Something sent with the + button. Only its name and details are kept, not the file itself. */
+export type Attachment = { kind: "document" | "photo" | "contact"; name: string; detail: string };
+
+export type Contact = { id: string; name: string; role: string; phone: string };
+
+export const contacts: Contact[] = [
+  { id: "priya", name: "Priya Nair", role: "Admission counsellor", phone: "+91 90000 10001" },
+  { id: "neha", name: "Neha Kapoor", role: "Academic Coordinator", phone: "+91 90000 10002" },
+  { id: "vikram", name: "Vikram Shah", role: "HR Manager", phone: "+91 90000 10003" },
+  { id: "aarav", name: "Aarav Sharma", role: "Admission Manager", phone: "+91 90000 10004" },
+  { id: "karan", name: "Karan Mehta", role: "Accountant", phone: "+91 90000 10005" },
+  { id: "meera", name: "Meera Krishnan", role: "Head of English", phone: "+91 90000 10006" },
+  { id: "farhan", name: "Farhan Ali", role: "IT Support", phone: "+91 90000 10007" },
+];
+
+/** Starts a chat with a contact, or keeps the one that already exists. */
+export function openChat(all: Conversation[], contact: Contact): Conversation[] {
+  if (all.some((conversation) => conversation.id === contact.id)) return all;
+  return [{ id: contact.id, name: contact.name, description: contact.role, members: 2, unread: 0, messages: [] }, ...all];
+}
+
+export function formatFileSize(bytes: number) {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
 
 export type Conversation = {
   id: string;

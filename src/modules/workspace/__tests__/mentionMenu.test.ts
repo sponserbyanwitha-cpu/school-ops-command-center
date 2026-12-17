@@ -35,3 +35,18 @@ describe("starting a chat from contacts", () => {
     expect(openChat(opened, neha)).toBe(opened);
   });
 });
+
+describe("chat filters", () => {
+  it("shows unread, favourite and group chats under their own filter", async () => {
+    const { contacts, filterConversations, makeGroup } = await import("../data");
+    const priya = { ...initialConversations[0]!, unread: 2 };
+    const neha = { ...priya, id: "neha", name: "Neha Kapoor", unread: 0, favourite: true };
+    const group = makeGroup("Exam team", contacts.slice(0, 2));
+    const all = [priya, neha, group];
+    expect(filterConversations(all, "All")).toHaveLength(3);
+    expect(filterConversations(all, "Unread")).toEqual([priya]);
+    expect(filterConversations(all, "Favourites")).toEqual([neha]);
+    expect(filterConversations(all, "Groups")).toEqual([group]);
+    expect(group.members).toBe(3);
+  });
+});

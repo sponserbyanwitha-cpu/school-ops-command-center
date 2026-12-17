@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { AtSign, CheckCheck, ChevronRight, FileText, Image as ImageIcon, Lock, MessageCircle, Plus, Search, Send, Smile, UserRound, Users } from "lucide-react";
+import { ArrowLeft, AtSign, Check, CheckCheck, ChevronRight, FileText, Image as ImageIcon, Lock, MessageSquarePlus, Plus, Star, Search, Send, Smile, UserRound, Users } from "lucide-react";
 import { useCloudState } from "@/lib/cloud-state";
 import { cn } from "@/lib/utils";
-import { contacts, formatFileSize, hrServices, initialConversations, initials, mentionMenu, openChat, removedConversationIds, type Attachment, type Contact } from "./data";
+import { chatFilters, contacts, filterConversations, formatFileSize, makeGroup, type ChatFilter, hrServices, initialConversations, initials, mentionMenu, openChat, removedConversationIds, type Attachment, type Contact } from "./data";
 
 const attachmentIcons = { document: FileText, photo: ImageIcon, contact: UserRound };
 const attachmentLabels = { document: "Document", photo: "Photo", contact: "Contact" };
@@ -14,7 +14,10 @@ export function Chats() {
   const [selectedId, setSelectedId] = useState(initialConversations[0]?.id ?? "");
   const [query, setQuery] = useState("");
   const [draft, setDraft] = useState("");
-  const [tab, setTab] = useState<"chats" | "contacts">("chats");
+  const [tab, setTab] = useState<"chats" | "contacts" | "group">("chats");
+  const [filter, setFilter] = useState<ChatFilter>("All");
+  const [groupName, setGroupName] = useState("");
+  const [groupMembers, setGroupMembers] = useState<string[]>([]);
   const [attach, setAttach] = useState<"closed" | "menu" | "contacts">("closed");
   const endRef = useRef<HTMLDivElement>(null);
   const documentInput = useRef<HTMLInputElement>(null);
@@ -22,8 +25,8 @@ export function Chats() {
 
   const filtered = useMemo(() => {
     const search = query.trim().toLowerCase();
-    return conversations.filter((conversation) => conversation.name.toLowerCase().includes(search));
-  }, [conversations, query]);
+    return filterConversations(conversations, filter).filter((conversation) => conversation.name.toLowerCase().includes(search));
+  }, [conversations, query, filter]);
   const active = conversations.find((conversation) => conversation.id === selectedId) ?? conversations[0];
   const messageCount = active?.messages.length ?? 0;
   const menu = mentionMenu(draft);
@@ -75,28 +78,55 @@ export function Chats() {
     setQuery("");
   }
 
+  function toggleMember(id: string) {
+    setGroupMembers((ids) => ids.includes(id) ? ids.filter((other) => other !== id) : [...ids, id]);
+  }
+
+  function createGroup(event: FormEvent) {
+    event.preventDefault();
+    const name = groupName.trim();
+    if (!name || groupMembers.length === 0) return;
+    const group = makeGroup(name, contacts.filter((contact) => groupMembers.includes(contact.id)));
+    setConversations((all) => [group, ...all]);
+    setSelectedId(group.id);
+    setGroupName("");
+    setGroupMembers([]);
+    setTab("chats");
+    setQuery("");
+  }
+
+  function toggleFavourite(id: string) {
+    setConversations((all) => all.map((conversation) => conversation.id === id ? { ...conversation, favourite: !conversation.favourite } : conversation));
+  }
+
   const search = query.trim().toLowerCase();
-  const shownContacts = contacts.filter((contact) => contact.name.toLowerCase().includes(search));
+  const shownContacts = contacts.filter((contact) => contact.name.toLowerCase().includes(search)).sort((a, b) => a.name.localeCompare(b.name));
 
   return (
     <section aria-labelledby="chats-title" className="wa grid overflow-hidden rounded-2xl border shadow-card lg:h-[620px] lg:grid-cols-[340px_minmax(0,1fr)]">
       <aside className="wa-list flex min-h-0 flex-col lg:border-r">
-        <div className="wa-bar flex items-center justify-between gap-3 px-4 py-3">
-          <div className="min-w-0">
+        {tab === "chats" ? (
+          <div className="wa-bar flex items-center justify-between gap-3 px-4 py-3">
             <h2 id="chats-title" className="text-xl font-bold">Chats</h2>
-            <p className="wa-muted text-xs">Team and direct conversations</p>
+            <button type="button" aria-label="New chat" onClick={() => { setTab("contacts"); setQuery(""); }} className="wa-accent grid size-9 shrink-0 place-items-center rounded-full"><MessageSquarePlus className="size-4" /></button>
           </div>
-          <button type="button" aria-label="New chat" onClick={() => setTab("contacts")} className="wa-accent grid size-9 shrink-0 place-items-center rounded-full"><MessageCircle className="size-4" /></button>
-        </div>
+        ) : (
+          <div className="wa-bar flex items-center gap-4 px-4 py-3">
+            <button type="button" aria-label="Back" onClick={() => { setTab(tab === "group" ? "contacts" : "chats"); setQuery(""); }} className="grid size-9 shrink-0 place-items-center rounded-full"><ArrowLeft className="size-5" /></button>
+            <h2 id="chats-title" className="text-lg font-semibold">{tab === "group" ? "New group" : "New chat"}</h2>
+          </div>
+        )}
         <label className="wa-search mx-3 my-2 flex h-9 items-center gap-3 rounded-full px-4">
           <Search className="wa-muted size-4 shrink-0" />
-          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search or start a new chat" aria-label="Search chats and contacts" className="min-w-0 flex-1 bg-transparent text-sm outline-hidden" />
+          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={tab === "chats" ? "Search or start a new chat" : "Search name"} aria-label={tab === "chats" ? "Search chats" : "Search contacts"} className="min-w-0 flex-1 bg-transparent text-sm outline-hidden" />
         </label>
-        <div role="tablist" aria-label="Chats and contacts" className="flex px-3 text-sm">
-          {(["chats", "contacts"] as const).map((name) => (
-            <button key={name} type="button" role="tab" aria-selected={tab === name} onClick={() => setTab(name)} className={cn("flex-1 border-b-2 py-2 capitalize", tab === name ? "wa-accent-text border-current font-semibold" : "wa-muted border-transparent")}>{name}</button>
-          ))}
-        </div>
+        {tab === "chats" && (
+          <div aria-label="Chat filters" className="flex flex-wrap gap-2 px-3 pb-2">
+            {chatFilters.map((name) => (
+              <button key={name} type="button" aria-pressed={filter === name} onClick={() => setFilter(name)} className={cn("rounded-full px-3 py-1 text-xs font-medium", filter === name ? "wa-chip-on" : "wa-chip")}>{name}</button>
+            ))}
+          </div>
+        )}
         <div className="max-h-56 min-h-0 flex-1 overflow-y-auto lg:max-h-none">
           {tab === "chats" && filtered.map((conversation) => {
             const lastMessage = conversation.messages[conversation.messages.length - 1];
@@ -117,17 +147,37 @@ export function Chats() {
               </button>
             );
           })}
-          {tab === "chats" && filtered.length === 0 && <p className="wa-muted p-5 text-center text-sm">No conversations found.</p>}
-          {tab === "contacts" && shownContacts.map((contact) => (
-            <button key={contact.id} type="button" onClick={() => startChat(contact)} aria-label={`Chat with ${contact.name}`} className="wa-row flex w-full items-center gap-3 px-3 py-3 text-left">
-              <span className="wa-avatar grid size-12 shrink-0 place-items-center rounded-full text-sm font-semibold">{initials(contact.name)}</span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-[15px] font-medium">{contact.name}</span>
-                <span className="wa-muted block truncate text-sm">{contact.role} · {contact.phone}</span>
-              </span>
+          {tab === "chats" && filtered.length === 0 && <p className="wa-muted p-5 text-center text-sm">{search || filter === "All" ? "No chats found." : `No ${filter.toLowerCase()} chats yet.`}</p>}
+          {tab === "contacts" && !search && (
+            <button type="button" onClick={() => setTab("group")} className="wa-row flex w-full items-center gap-3 px-3 py-3 text-left">
+              <span className="wa-accent grid size-12 shrink-0 place-items-center rounded-full"><Users className="size-5" /></span>
+              <span className="text-[15px] font-medium">New group</span>
             </button>
-          ))}
-          {tab === "contacts" && shownContacts.length === 0 && <p className="wa-muted p-5 text-center text-sm">No contacts found.</p>}
+          )}
+          {tab === "group" && (
+            <form onSubmit={createGroup} className="flex items-center gap-2 px-3 py-3">
+              <input value={groupName} onChange={(event) => setGroupName(event.target.value)} maxLength={40} placeholder="Group name" aria-label="Group name" className="wa-search h-10 min-w-0 flex-1 rounded-full px-4 text-sm outline-hidden" />
+              <button type="submit" disabled={!groupName.trim() || groupMembers.length === 0} aria-label="Create group" className="wa-accent grid size-10 shrink-0 place-items-center rounded-full disabled:opacity-50"><Check className="size-5" /></button>
+            </form>
+          )}
+          {tab !== "chats" && shownContacts.map((contact, index) => {
+            const letter = contact.name[0]?.toUpperCase();
+            const picked = groupMembers.includes(contact.id);
+            return (
+              <div key={contact.id}>
+                {letter !== shownContacts[index - 1]?.name[0]?.toUpperCase() && <p className="wa-accent-text px-5 pt-4 pb-2 text-sm font-medium">{letter}</p>}
+                <button type="button" onClick={() => tab === "group" ? toggleMember(contact.id) : startChat(contact)} aria-label={tab === "group" ? `Add ${contact.name}` : `Chat with ${contact.name}`} aria-pressed={tab === "group" ? picked : undefined} className="wa-row flex w-full items-center gap-3 px-3 py-3 text-left">
+                  <span className="wa-avatar grid size-12 shrink-0 place-items-center rounded-full text-sm font-semibold">{initials(contact.name)}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[15px] font-medium">{contact.name}</span>
+                    <span className="wa-muted block truncate text-sm">{contact.role}</span>
+                  </span>
+                  {tab === "group" && <span className={cn("grid size-5 shrink-0 place-items-center rounded-full border", picked ? "wa-accent border-transparent" : "wa-muted border-current")}>{picked && <Check className="size-3.5" />}</span>}
+                </button>
+              </div>
+            );
+          })}
+          {tab !== "chats" && shownContacts.length === 0 && <p className="wa-muted p-5 text-center text-sm">No contacts found.</p>}
         </div>
       </aside>
 
@@ -139,6 +189,7 @@ export function Chats() {
               <h3 className="truncate text-base font-semibold leading-tight">{active.name}</h3>
               <p className="wa-muted truncate text-xs">{active.description}</p>
             </div>
+            <button type="button" aria-label={active.favourite ? "Remove from favourites" : "Add to favourites"} aria-pressed={active.favourite === true} onClick={() => toggleFavourite(active.id)} className="grid size-9 shrink-0 place-items-center rounded-full"><Star className={cn("size-5", active.favourite ? "fill-amber-400 text-amber-400" : "wa-muted")} /></button>
             <span className="wa-muted inline-flex shrink-0 items-center gap-1.5 text-xs"><Users className="size-4" />{active.members}</span>
           </div>
           <div aria-live="polite" className="wa-wall flex-1 space-y-1.5 overflow-y-auto px-4 py-4 sm:px-10">

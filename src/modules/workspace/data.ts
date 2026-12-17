@@ -41,7 +41,33 @@ export type Conversation = {
   members: number;
   unread: number;
   messages: ChatMessage[];
+  favourite?: boolean;
+  group?: boolean;
 };
+
+export const chatFilters = ["All", "Unread", "Favourites", "Groups"] as const;
+export type ChatFilter = (typeof chatFilters)[number];
+
+/** The chats a filter chip shows. */
+export function filterConversations(all: Conversation[], filter: ChatFilter): Conversation[] {
+  if (filter === "Unread") return all.filter((conversation) => conversation.unread > 0);
+  if (filter === "Favourites") return all.filter((conversation) => conversation.favourite === true);
+  if (filter === "Groups") return all.filter((conversation) => conversation.group === true);
+  return all;
+}
+
+/** A new group chat with the chosen contacts; members counts you as well. */
+export function makeGroup(name: string, members: Contact[]): Conversation {
+  return {
+    id: `group-${Date.now()}`,
+    name,
+    description: members.map((member) => member.name.split(" ")[0]).join(", "),
+    members: members.length + 1,
+    unread: 0,
+    messages: [],
+    group: true,
+  };
+}
 
 export type CommunityPost = {
   id: string;

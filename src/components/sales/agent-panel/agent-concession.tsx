@@ -4,6 +4,7 @@ import { useCloudState } from "@/lib/cloud-state";
 import type { Agent, Lead } from "@/lib/sales-store";
 import { Section } from "@/components/ui/page";
 import { cn } from "@/lib/utils";
+import { demoConcessions } from "./concessions";
 
 type ConcessionType = "Percentage" | "Fixed Amount" | "Special Case";
 type ConcessionStatus = "Pending" | "Approved" | "Rejected";
@@ -54,7 +55,7 @@ type FormState = ReturnType<typeof emptyForm>;
 export function AgentConcessionPanel({ agent, leads }: { agent: Agent; leads: Lead[] }) {
   const [records, setRecords] = useCloudState<AgentConcession[]>(
     `agent.concessions.${agent.id}`,
-    [],
+    demoConcessions(agent.id),
   );
   const [form, setForm] = useState<FormState>(emptyForm);
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) =>

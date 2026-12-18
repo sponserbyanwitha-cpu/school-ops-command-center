@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { agentPanelData } from "@/components/sales/agent-panel/demo-data";
 import type { AgentConcession } from "@/components/sales/agent-panel/agent-concession";
-import { concessionKey, decideConcession } from "@/components/sales/agent-panel/concessions";
+import { concessionKey, decideConcession, demoConcessions } from "@/components/sales/agent-panel/concessions";
 
 type Row = AgentConcession & { agentId: string; agentName: string };
 
@@ -44,7 +44,7 @@ export function FeeConcessionForm() {
     Promise.all(
       agents.map(async (a) => {
         const { data } = await supabase.from("app_state").select("value").eq("key", concessionKey(a.id)).maybeSingle();
-        return [a.id, (data?.value as AgentConcession[] | undefined) ?? []] as const;
+        return [a.id, (data?.value as AgentConcession[] | undefined) ?? demoConcessions(a.id)] as const;
       }),
     ).then((entries) => {
       if (!cancelled) setByAgent(Object.fromEntries(entries));

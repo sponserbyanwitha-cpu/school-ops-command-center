@@ -5,6 +5,7 @@ import type { AgentPayment } from "./agent-fees";
 import type { AgentConcession } from "./agent-concession";
 import type { Enquiry } from "../follow-up/follow-up-board";
 import { AdmissionFormLink } from "./admission-form-link";
+import { demoConcessions } from "./concessions";
 
 const money = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
@@ -22,7 +23,7 @@ export type AgentPanelSummary = {
 /** Reads one agent's fee, concession and follow-up records from browser-local storage. */
 export function useAgentPanelSummary(agent: Agent, leads: Lead[]): AgentPanelSummary {
   const [payments] = useCloudState<AgentPayment[]>(`agent.fees.${agent.id}`, []);
-  const [concessions] = useCloudState<AgentConcession[]>(`agent.concessions.${agent.id}`, []);
+  const [concessions] = useCloudState<AgentConcession[]>(`agent.concessions.${agent.id}`, demoConcessions(agent.id));
   const [enquiries] = useCloudState<Enquiry[]>(`followups.${agent.id}`, []);
 
   const own = leads.filter((l) => l.agentId === agent.id);

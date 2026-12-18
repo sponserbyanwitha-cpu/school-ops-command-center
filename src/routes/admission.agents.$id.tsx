@@ -9,9 +9,7 @@ import { Section, StatCard } from "@/components/ui/page";
 import { Button } from "@/components/ui/button";
 import { useSales, agentStats } from "@/lib/sales-store";
 import { useState } from "react";
-import { AgentConcessionPanel } from "@/components/sales/agent-panel/agent-concession";
 import { AgentQuickView } from "@/components/sales/agent-quick-view";
-import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/admission/agents/$id")({
   head: pageHead("Agent Performance", "Review admission agent activity, fee concession requests, assigned leads, call outcomes, and follow-up performance."),
@@ -21,7 +19,6 @@ export const Route = createFileRoute("/admission/agents/$id")({
 export function AgentDetail() {
   const { id } = useParams({ from: "/admission/agents/$id" });
   const state = useSales();
-  const [tab, setTab] = useState<"dashboard" | "concession">("dashboard");
   const [quickView, setQuickView] = useState(false);
   const agent = state.agents.find((a) => a.id === id);
 
@@ -91,17 +88,6 @@ export function AgentDetail() {
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-1 border-b">
-        {([["dashboard", "Agent Dashboard"], ["concession", "Fees Concession"]] as const).map(([k, l]) => (
-          <Button key={k} variant="ghost" onClick={() => setTab(k)} aria-pressed={tab === k}
-            className={cn("-mb-px rounded-none border-b-2 px-4 py-2 text-sm font-semibold transition",
-              tab === k ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground")}>
-            {l}
-          </Button>
-        ))}
-      </div>
-
-      {tab === "concession" ? <AgentConcessionPanel key={agent.id} agent={agent} leads={leads} /> : (<>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard label="Leads handled" value={s.leads.toString()} icon={TrendingUp} />
         <StatCard label="Calls made" value={s.calls.toString()} icon={Phone} accent="primary" />
@@ -217,7 +203,6 @@ export function AgentDetail() {
           </table>
         </div>
       </Section>
-      </>)}
 
       {quickView && (
         <AgentQuickView agentId={agent.id} onClose={() => setQuickView(false)} showFullAnalysis={false} />

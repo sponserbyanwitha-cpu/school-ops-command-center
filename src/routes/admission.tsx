@@ -8,6 +8,7 @@ import { ModuleTabs, type ModuleTab } from "@/components/ModuleTabs";
 const TABS: ModuleTab[] = [
   { to: "/admission", label: "Overview", exact: true },
   { to: "/admission/agents", label: "Agents" },
+  { to: "/admission/fee-concession", label: "Fees Concession" },
 ];
 
 export const Route = createFileRoute("/admission")({
@@ -28,7 +29,7 @@ function AdmissionLayout() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isCallCenter = pathname.startsWith("/admission/call-center");
   // The Agent Panel page carries its own agent table, so the side list is redundant there.
-  const hideSideNav = isCallCenter || pathname.startsWith("/admission/agent-panel");
+  const hideSideNav = isCallCenter || pathname.startsWith("/admission/agent-panel") || pathname.startsWith("/admission/fee-concession");
   return (
     <AppShell title="Admission">
       <AdmissionsProvider>

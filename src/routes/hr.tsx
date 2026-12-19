@@ -1,20 +1,16 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { HRModule } from "@/components/hr/HRModule";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { Toaster } from "@/components/ui/sonner";
+import { HRProvider } from "@/features/hr/store";
 
 export const Route = createFileRoute("/hr")({
-  head: () => ({
-    meta: [
-      { title: "HR — Manager Edu" },
-      { name: "description", content: "Manager Edu HR module — staff requests and payroll." },
-      { property: "og:title", content: "HR — Manager Edu" },
-      { property: "og:description", content: "Manager Edu HR module — staff requests and payroll." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
-  component: HRPage,
+  component: HRLayout,
 });
 
-function HRPage() {
-  return <HRModule />;
+function HRLayout() {
+  return (
+    <HRProvider>
+      <Outlet />
+      <Toaster richColors position="top-right" />
+    </HRProvider>
+  );
 }

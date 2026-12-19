@@ -35,3 +35,8 @@ use the editor.
 - zod stays on v3, because the imported forms and schemas use the v3 API.
 - All app data is browser-local (localStorage) and there is no sign-in; prototype roles are not access boundaries.
 - Images are Lovable asset pointers in src/assets owned by this project; never copy pointers from another project, their URLs do not resolve here.
+
+## HR workspace (imported)
+- HR workspace pages live in `src/features/hr`, each under its own `/hr/*` route wrapped by `HRShell`; `src/routes/hr.tsx` mounts `HRProvider` once so state is shared across them.
+- HR state is saved in the browser through `useCloudState` (`hr.suite.*` keys) instead of a database, to match the rest of the app; uploaded documents and temporary passwords stay in memory only.
+- HR styles are in `src/features/hr/hr.css` and use the site theme tokens; its dashboard classes are prefixed `hrdash-` so they cannot clash with the home dashboard's.

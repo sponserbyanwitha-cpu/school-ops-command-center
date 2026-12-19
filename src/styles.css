@@ -5,6 +5,7 @@
 @import "./modules/finance/finance.css";
 @import "./modules/academic/academic.css";
 @import "./modules/compliance/compliance.css";
+@import "./features/hr/hr.css";
 @import "./styles/solvik-remap.css";
 
 @custom-variant dark (&:is(.dark *));

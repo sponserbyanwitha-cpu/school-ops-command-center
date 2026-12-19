@@ -73,6 +73,15 @@ import { Route as FinanceReportsRouteImport } from './routes/finance.reports'
 import { Route as FinanceSettingsRouteImport } from './routes/finance.settings'
 import { Route as FinanceSettlementsRouteImport } from './routes/finance.settlements'
 import { Route as FinanceTransactionsRouteImport } from './routes/finance.transactions'
+import { Route as HrIndexRouteImport } from './routes/hr.index'
+import { Route as HrAccessRouteImport } from './routes/hr.access'
+import { Route as HrAttendanceRouteImport } from './routes/hr.attendance'
+import { Route as HrDashboardRouteImport } from './routes/hr.dashboard'
+import { Route as HrEmployeesRouteImport } from './routes/hr.employees'
+import { Route as HrHiringRouteImport } from './routes/hr.hiring'
+import { Route as HrLeaveRouteImport } from './routes/hr.leave'
+import { Route as HrPayrollRouteImport } from './routes/hr.payroll'
+import { Route as HrRecordsRouteImport } from './routes/hr.records'
 import { Route as SkillAiApplyRouteImport } from './routes/skill-ai.apply'
 import { Route as WorkspaceIndexRouteImport } from './routes/workspace.index'
 import { Route as WorkspaceChatsRouteImport } from './routes/workspace.chats'
@@ -416,6 +425,51 @@ const FinanceTransactionsRoute = FinanceTransactionsRouteImport.update({
   path: '/transactions',
   getParentRoute: () => FinanceRoute,
 } as any)
+const HrIndexRoute = HrIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => HrRoute,
+} as any)
+const HrAccessRoute = HrAccessRouteImport.update({
+  id: '/access',
+  path: '/access',
+  getParentRoute: () => HrRoute,
+} as any)
+const HrAttendanceRoute = HrAttendanceRouteImport.update({
+  id: '/attendance',
+  path: '/attendance',
+  getParentRoute: () => HrRoute,
+} as any)
+const HrDashboardRoute = HrDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => HrRoute,
+} as any)
+const HrEmployeesRoute = HrEmployeesRouteImport.update({
+  id: '/employees',
+  path: '/employees',
+  getParentRoute: () => HrRoute,
+} as any)
+const HrHiringRoute = HrHiringRouteImport.update({
+  id: '/hiring',
+  path: '/hiring',
+  getParentRoute: () => HrRoute,
+} as any)
+const HrLeaveRoute = HrLeaveRouteImport.update({
+  id: '/leave',
+  path: '/leave',
+  getParentRoute: () => HrRoute,
+} as any)
+const HrPayrollRoute = HrPayrollRouteImport.update({
+  id: '/payroll',
+  path: '/payroll',
+  getParentRoute: () => HrRoute,
+} as any)
+const HrRecordsRoute = HrRecordsRouteImport.update({
+  id: '/records',
+  path: '/records',
+  getParentRoute: () => HrRoute,
+} as any)
 const SkillAiApplyRoute = SkillAiApplyRouteImport.update({
   id: '/skill-ai/apply',
   path: '/skill-ai/apply',
@@ -537,7 +591,7 @@ export interface FileRoutesByFullPath {
   '/compliance': typeof ComplianceRouteWithChildren
   '/directors': typeof DirectorsRouteWithChildren
   '/finance': typeof FinanceRouteWithChildren
-  '/hr': typeof HrRoute
+  '/hr': typeof HrRouteWithChildren
   '/settings': typeof SettingsRoute
   '/workspace': typeof WorkspaceRouteWithChildren
   '/academic/attendance': typeof AcademicAttendanceRoute
@@ -588,6 +642,14 @@ export interface FileRoutesByFullPath {
   '/finance/settings': typeof FinanceSettingsRoute
   '/finance/settlements': typeof FinanceSettlementsRoute
   '/finance/transactions': typeof FinanceTransactionsRoute
+  '/hr/access': typeof HrAccessRoute
+  '/hr/attendance': typeof HrAttendanceRoute
+  '/hr/dashboard': typeof HrDashboardRoute
+  '/hr/employees': typeof HrEmployeesRoute
+  '/hr/hiring': typeof HrHiringRoute
+  '/hr/leave': typeof HrLeaveRoute
+  '/hr/payroll': typeof HrPayrollRoute
+  '/hr/records': typeof HrRecordsRoute
   '/skill-ai/apply': typeof SkillAiApplyRoute
   '/workspace/chats': typeof WorkspaceChatsRoute
   '/workspace/community': typeof WorkspaceCommunityRoute
@@ -601,6 +663,7 @@ export interface FileRoutesByFullPath {
   '/compliance/': typeof ComplianceIndexRoute
   '/directors/': typeof DirectorsIndexRoute
   '/finance/': typeof FinanceIndexRoute
+  '/hr/': typeof HrIndexRoute
   '/workspace/': typeof WorkspaceIndexRoute
   '/academic/notes/$moduleId': typeof AcademicNotesModuleIdRoute
   '/admission/agents/$id': typeof AdmissionAgentsIdRoute
@@ -618,7 +681,6 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/hr': typeof HrRoute
   '/settings': typeof SettingsRoute
   '/academic/attendance': typeof AcademicAttendanceRoute
   '/academic/examinations': typeof AcademicExaminationsRoute
@@ -665,6 +727,14 @@ export interface FileRoutesByTo {
   '/finance/settings': typeof FinanceSettingsRoute
   '/finance/settlements': typeof FinanceSettlementsRoute
   '/finance/transactions': typeof FinanceTransactionsRoute
+  '/hr/access': typeof HrAccessRoute
+  '/hr/attendance': typeof HrAttendanceRoute
+  '/hr/dashboard': typeof HrDashboardRoute
+  '/hr/employees': typeof HrEmployeesRoute
+  '/hr/hiring': typeof HrHiringRoute
+  '/hr/leave': typeof HrLeaveRoute
+  '/hr/payroll': typeof HrPayrollRoute
+  '/hr/records': typeof HrRecordsRoute
   '/skill-ai/apply': typeof SkillAiApplyRoute
   '/workspace/chats': typeof WorkspaceChatsRoute
   '/workspace/community': typeof WorkspaceCommunityRoute
@@ -678,6 +748,7 @@ export interface FileRoutesByTo {
   '/compliance': typeof ComplianceIndexRoute
   '/directors': typeof DirectorsIndexRoute
   '/finance': typeof FinanceIndexRoute
+  '/hr': typeof HrIndexRoute
   '/workspace': typeof WorkspaceIndexRoute
   '/academic/notes/$moduleId': typeof AcademicNotesModuleIdRoute
   '/admission/agents/$id': typeof AdmissionAgentsIdRoute
@@ -702,7 +773,7 @@ export interface FileRoutesById {
   '/compliance': typeof ComplianceRouteWithChildren
   '/directors': typeof DirectorsRouteWithChildren
   '/finance': typeof FinanceRouteWithChildren
-  '/hr': typeof HrRoute
+  '/hr': typeof HrRouteWithChildren
   '/settings': typeof SettingsRoute
   '/workspace': typeof WorkspaceRouteWithChildren
   '/academic/attendance': typeof AcademicAttendanceRoute
@@ -753,6 +824,14 @@ export interface FileRoutesById {
   '/finance/settings': typeof FinanceSettingsRoute
   '/finance/settlements': typeof FinanceSettlementsRoute
   '/finance/transactions': typeof FinanceTransactionsRoute
+  '/hr/access': typeof HrAccessRoute
+  '/hr/attendance': typeof HrAttendanceRoute
+  '/hr/dashboard': typeof HrDashboardRoute
+  '/hr/employees': typeof HrEmployeesRoute
+  '/hr/hiring': typeof HrHiringRoute
+  '/hr/leave': typeof HrLeaveRoute
+  '/hr/payroll': typeof HrPayrollRoute
+  '/hr/records': typeof HrRecordsRoute
   '/skill-ai/apply': typeof SkillAiApplyRoute
   '/workspace/chats': typeof WorkspaceChatsRoute
   '/workspace/community': typeof WorkspaceCommunityRoute
@@ -766,6 +845,7 @@ export interface FileRoutesById {
   '/compliance/': typeof ComplianceIndexRoute
   '/directors/': typeof DirectorsIndexRoute
   '/finance/': typeof FinanceIndexRoute
+  '/hr/': typeof HrIndexRoute
   '/workspace/': typeof WorkspaceIndexRoute
   '/academic/notes/$moduleId': typeof AcademicNotesModuleIdRoute
   '/admission/agents/$id': typeof AdmissionAgentsIdRoute
@@ -842,6 +922,14 @@ export interface FileRouteTypes {
     | '/finance/settings'
     | '/finance/settlements'
     | '/finance/transactions'
+    | '/hr/access'
+    | '/hr/attendance'
+    | '/hr/dashboard'
+    | '/hr/employees'
+    | '/hr/hiring'
+    | '/hr/leave'
+    | '/hr/payroll'
+    | '/hr/records'
     | '/skill-ai/apply'
     | '/workspace/chats'
     | '/workspace/community'
@@ -855,6 +943,7 @@ export interface FileRouteTypes {
     | '/compliance/'
     | '/directors/'
     | '/finance/'
+    | '/hr/'
     | '/workspace/'
     | '/academic/notes/$moduleId'
     | '/admission/agents/$id'
@@ -872,7 +961,6 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/hr'
     | '/settings'
     | '/academic/attendance'
     | '/academic/examinations'
@@ -919,6 +1007,14 @@ export interface FileRouteTypes {
     | '/finance/settings'
     | '/finance/settlements'
     | '/finance/transactions'
+    | '/hr/access'
+    | '/hr/attendance'
+    | '/hr/dashboard'
+    | '/hr/employees'
+    | '/hr/hiring'
+    | '/hr/leave'
+    | '/hr/payroll'
+    | '/hr/records'
     | '/skill-ai/apply'
     | '/workspace/chats'
     | '/workspace/community'
@@ -932,6 +1028,7 @@ export interface FileRouteTypes {
     | '/compliance'
     | '/directors'
     | '/finance'
+    | '/hr'
     | '/workspace'
     | '/academic/notes/$moduleId'
     | '/admission/agents/$id'
@@ -1006,6 +1103,14 @@ export interface FileRouteTypes {
     | '/finance/settings'
     | '/finance/settlements'
     | '/finance/transactions'
+    | '/hr/access'
+    | '/hr/attendance'
+    | '/hr/dashboard'
+    | '/hr/employees'
+    | '/hr/hiring'
+    | '/hr/leave'
+    | '/hr/payroll'
+    | '/hr/records'
     | '/skill-ai/apply'
     | '/workspace/chats'
     | '/workspace/community'
@@ -1019,6 +1124,7 @@ export interface FileRouteTypes {
     | '/compliance/'
     | '/directors/'
     | '/finance/'
+    | '/hr/'
     | '/workspace/'
     | '/academic/notes/$moduleId'
     | '/admission/agents/$id'
@@ -1043,7 +1149,7 @@ export interface RootRouteChildren {
   ComplianceRoute: typeof ComplianceRouteWithChildren
   DirectorsRoute: typeof DirectorsRouteWithChildren
   FinanceRoute: typeof FinanceRouteWithChildren
-  HrRoute: typeof HrRoute
+  HrRoute: typeof HrRouteWithChildren
   SettingsRoute: typeof SettingsRoute
   WorkspaceRoute: typeof WorkspaceRouteWithChildren
   AgentIdRoute: typeof AgentIdRoute
@@ -1500,6 +1606,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FinanceTransactionsRouteImport
       parentRoute: typeof FinanceRoute
     }
+    '/hr/': {
+      id: '/hr/'
+      path: '/'
+      fullPath: '/hr/'
+      preLoaderRoute: typeof HrIndexRouteImport
+      parentRoute: typeof HrRoute
+    }
+    '/hr/access': {
+      id: '/hr/access'
+      path: '/access'
+      fullPath: '/hr/access'
+      preLoaderRoute: typeof HrAccessRouteImport
+      parentRoute: typeof HrRoute
+    }
+    '/hr/attendance': {
+      id: '/hr/attendance'
+      path: '/attendance'
+      fullPath: '/hr/attendance'
+      preLoaderRoute: typeof HrAttendanceRouteImport
+      parentRoute: typeof HrRoute
+    }
+    '/hr/dashboard': {
+      id: '/hr/dashboard'
+      path: '/dashboard'
+      fullPath: '/hr/dashboard'
+      preLoaderRoute: typeof HrDashboardRouteImport
+      parentRoute: typeof HrRoute
+    }
+    '/hr/employees': {
+      id: '/hr/employees'
+      path: '/employees'
+      fullPath: '/hr/employees'
+      preLoaderRoute: typeof HrEmployeesRouteImport
+      parentRoute: typeof HrRoute
+    }
+    '/hr/hiring': {
+      id: '/hr/hiring'
+      path: '/hiring'
+      fullPath: '/hr/hiring'
+      preLoaderRoute: typeof HrHiringRouteImport
+      parentRoute: typeof HrRoute
+    }
+    '/hr/leave': {
+      id: '/hr/leave'
+      path: '/leave'
+      fullPath: '/hr/leave'
+      preLoaderRoute: typeof HrLeaveRouteImport
+      parentRoute: typeof HrRoute
+    }
+    '/hr/payroll': {
+      id: '/hr/payroll'
+      path: '/payroll'
+      fullPath: '/hr/payroll'
+      preLoaderRoute: typeof HrPayrollRouteImport
+      parentRoute: typeof HrRoute
+    }
+    '/hr/records': {
+      id: '/hr/records'
+      path: '/records'
+      fullPath: '/hr/records'
+      preLoaderRoute: typeof HrRecordsRouteImport
+      parentRoute: typeof HrRoute
+    }
     '/skill-ai/apply': {
       id: '/skill-ai/apply'
       path: '/skill-ai/apply'
@@ -1868,6 +2037,32 @@ const FinanceRouteChildren: FinanceRouteChildren = {
 const FinanceRouteWithChildren =
   FinanceRoute._addFileChildren(FinanceRouteChildren)
 
+interface HrRouteChildren {
+  HrAccessRoute: typeof HrAccessRoute
+  HrAttendanceRoute: typeof HrAttendanceRoute
+  HrDashboardRoute: typeof HrDashboardRoute
+  HrEmployeesRoute: typeof HrEmployeesRoute
+  HrHiringRoute: typeof HrHiringRoute
+  HrLeaveRoute: typeof HrLeaveRoute
+  HrPayrollRoute: typeof HrPayrollRoute
+  HrRecordsRoute: typeof HrRecordsRoute
+  HrIndexRoute: typeof HrIndexRoute
+}
+
+const HrRouteChildren: HrRouteChildren = {
+  HrAccessRoute: HrAccessRoute,
+  HrAttendanceRoute: HrAttendanceRoute,
+  HrDashboardRoute: HrDashboardRoute,
+  HrEmployeesRoute: HrEmployeesRoute,
+  HrHiringRoute: HrHiringRoute,
+  HrLeaveRoute: HrLeaveRoute,
+  HrPayrollRoute: HrPayrollRoute,
+  HrRecordsRoute: HrRecordsRoute,
+  HrIndexRoute: HrIndexRoute,
+}
+
+const HrRouteWithChildren = HrRoute._addFileChildren(HrRouteChildren)
+
 interface WorkspaceRouteChildren {
   WorkspaceChatsRoute: typeof WorkspaceChatsRoute
   WorkspaceCommunityRoute: typeof WorkspaceCommunityRoute
@@ -1900,7 +2095,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComplianceRoute: ComplianceRouteWithChildren,
   DirectorsRoute: DirectorsRouteWithChildren,
   FinanceRoute: FinanceRouteWithChildren,
-  HrRoute: HrRoute,
+  HrRoute: HrRouteWithChildren,
   SettingsRoute: SettingsRoute,
   WorkspaceRoute: WorkspaceRouteWithChildren,
   AgentIdRoute: AgentIdRoute,

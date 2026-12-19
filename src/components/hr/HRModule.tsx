@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { ModuleTabBar, moduleTabClass } from "@/components/ModuleTabs";
+import { HrMenu } from "@/features/hr/shell";
 import { useCloudState } from "@/lib/cloud-state";
 import { cn } from "@/lib/utils";
 
@@ -126,10 +127,11 @@ export function HRModule() {
 
   return (
     <AppShell title="HR">
+      <HrMenu />
       <div className="mb-6">
-        <ModuleTabBar label="HR pages">
-          <button type="button" onClick={() => setTab("requests")} aria-current={tab === "requests" ? "page" : undefined} className={moduleTabClass(tab === "requests")}>Requests</button>
-          <button type="button" onClick={() => setTab("payroll")} aria-current={tab === "payroll" ? "page" : undefined} className={moduleTabClass(tab === "payroll")}>Payroll</button>
+        <ModuleTabBar label="Requests pages">
+          <button type="button" onClick={() => setTab("requests")} aria-current={tab === "requests" ? "page" : undefined} className={moduleTabClass(tab === "requests")}>Staff Requests</button>
+          <button type="button" onClick={() => setTab("payroll")} aria-current={tab === "payroll" ? "page" : undefined} className={moduleTabClass(tab === "payroll")}>Salary Run</button>
         </ModuleTabBar>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

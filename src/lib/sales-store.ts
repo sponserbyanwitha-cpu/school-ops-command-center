@@ -188,6 +188,13 @@ export const salesActions = {
       leads: s.leads.map((l) => (l.id === leadId ? { ...l, agentId } : l)),
     }));
   },
+  /** Take a lead off its agent; it stays in the lead list, unassigned. */
+  unassignLead(leadId: string) {
+    set((s) => ({
+      ...s,
+      leads: s.leads.map((l) => (l.id === leadId ? { ...l, agentId: undefined } : l)),
+    }));
+  },
   reset() {
     state = seed;
     persist();

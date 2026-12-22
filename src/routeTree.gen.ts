@@ -43,6 +43,7 @@ import { Route as AdminStudentRecordsRouteImport } from './routes/admin.student-
 import { Route as AdmissionIndexRouteImport } from './routes/admission.index'
 import { Route as AdmissionAgentPanelRouteImport } from './routes/admission.agent-panel'
 import { Route as AdmissionAgentsRouteImport } from './routes/admission.agents'
+import { Route as AdmissionApplicationsRouteImport } from './routes/admission.applications'
 import { Route as AdmissionCallCenterRouteImport } from './routes/admission.call-center'
 import { Route as AdmissionFeeConcessionRouteImport } from './routes/admission.fee-concession'
 import { Route as AdmissionFinanceRouteImport } from './routes/admission.finance'
@@ -273,6 +274,11 @@ const AdmissionAgentPanelRoute = AdmissionAgentPanelRouteImport.update({
 const AdmissionAgentsRoute = AdmissionAgentsRouteImport.update({
   id: '/agents',
   path: '/agents',
+  getParentRoute: () => AdmissionRoute,
+} as any)
+const AdmissionApplicationsRoute = AdmissionApplicationsRouteImport.update({
+  id: '/applications',
+  path: '/applications',
   getParentRoute: () => AdmissionRoute,
 } as any)
 const AdmissionCallCenterRoute = AdmissionCallCenterRouteImport.update({
@@ -615,6 +621,7 @@ export interface FileRoutesByFullPath {
   '/admin/student-records': typeof AdminStudentRecordsRoute
   '/admission/agent-panel': typeof AdmissionAgentPanelRoute
   '/admission/agents': typeof AdmissionAgentsRouteWithChildren
+  '/admission/applications': typeof AdmissionApplicationsRoute
   '/admission/call-center': typeof AdmissionCallCenterRouteWithChildren
   '/admission/fee-concession': typeof AdmissionFeeConcessionRoute
   '/admission/finance': typeof AdmissionFinanceRoute
@@ -701,6 +708,7 @@ export interface FileRoutesByTo {
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/student-records': typeof AdminStudentRecordsRoute
   '/admission/agent-panel': typeof AdmissionAgentPanelRoute
+  '/admission/applications': typeof AdmissionApplicationsRoute
   '/admission/fee-concession': typeof AdmissionFeeConcessionRoute
   '/admission/finance': typeof AdmissionFinanceRoute
   '/agent/$id': typeof AgentIdRoute
@@ -797,6 +805,7 @@ export interface FileRoutesById {
   '/admin/student-records': typeof AdminStudentRecordsRoute
   '/admission/agent-panel': typeof AdmissionAgentPanelRoute
   '/admission/agents': typeof AdmissionAgentsRouteWithChildren
+  '/admission/applications': typeof AdmissionApplicationsRoute
   '/admission/call-center': typeof AdmissionCallCenterRouteWithChildren
   '/admission/fee-concession': typeof AdmissionFeeConcessionRoute
   '/admission/finance': typeof AdmissionFinanceRoute
@@ -895,6 +904,7 @@ export interface FileRouteTypes {
     | '/admin/student-records'
     | '/admission/agent-panel'
     | '/admission/agents'
+    | '/admission/applications'
     | '/admission/call-center'
     | '/admission/fee-concession'
     | '/admission/finance'
@@ -981,6 +991,7 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/admin/student-records'
     | '/admission/agent-panel'
+    | '/admission/applications'
     | '/admission/fee-concession'
     | '/admission/finance'
     | '/agent/$id'
@@ -1076,6 +1087,7 @@ export interface FileRouteTypes {
     | '/admin/student-records'
     | '/admission/agent-panel'
     | '/admission/agents'
+    | '/admission/applications'
     | '/admission/call-center'
     | '/admission/fee-concession'
     | '/admission/finance'
@@ -1394,6 +1406,13 @@ declare module '@tanstack/react-router' {
       path: '/agents'
       fullPath: '/admission/agents'
       preLoaderRoute: typeof AdmissionAgentsRouteImport
+      parentRoute: typeof AdmissionRoute
+    }
+    '/admission/applications': {
+      id: '/admission/applications'
+      path: '/applications'
+      fullPath: '/admission/applications'
+      preLoaderRoute: typeof AdmissionApplicationsRouteImport
       parentRoute: typeof AdmissionRoute
     }
     '/admission/call-center': {
@@ -1931,6 +1950,7 @@ const AdmissionCallCenterRouteWithChildren =
 interface AdmissionRouteChildren {
   AdmissionAgentPanelRoute: typeof AdmissionAgentPanelRoute
   AdmissionAgentsRoute: typeof AdmissionAgentsRouteWithChildren
+  AdmissionApplicationsRoute: typeof AdmissionApplicationsRoute
   AdmissionCallCenterRoute: typeof AdmissionCallCenterRouteWithChildren
   AdmissionFeeConcessionRoute: typeof AdmissionFeeConcessionRoute
   AdmissionFinanceRoute: typeof AdmissionFinanceRoute
@@ -1940,6 +1960,7 @@ interface AdmissionRouteChildren {
 const AdmissionRouteChildren: AdmissionRouteChildren = {
   AdmissionAgentPanelRoute: AdmissionAgentPanelRoute,
   AdmissionAgentsRoute: AdmissionAgentsRouteWithChildren,
+  AdmissionApplicationsRoute: AdmissionApplicationsRoute,
   AdmissionCallCenterRoute: AdmissionCallCenterRouteWithChildren,
   AdmissionFeeConcessionRoute: AdmissionFeeConcessionRoute,
   AdmissionFinanceRoute: AdmissionFinanceRoute,

@@ -151,7 +151,7 @@ export function AgentsIndex() {
                 {agents.map((agent) => <option key={agent.id} value={agent.id}>{agent.name} · {agent.id}</option>)}
               </select>
             </div>
-            <AgentLeadUpload key={uploadAgentId} agentId={uploadAgentId} />
+            <AgentLeadUpload agentId={uploadAgentId} onClose={() => setShowUpload(false)} />
           </div>
         </DialogContent>
       </Dialog>
@@ -173,11 +173,11 @@ function AddAgentDialog({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-foreground/40 backdrop-blur-sm grid place-items-center p-4" onClick={onClose}>
-      <div className="bg-card border border-border rounded-xl shadow-card w-full max-w-md" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-50 bg-foreground/40 backdrop-blur-sm grid place-items-center p-4">
+      <div role="dialog" aria-modal="true" aria-label="Add new agent" className="bg-card border border-border rounded-xl shadow-card w-full max-w-md">
         <div className="flex items-center justify-between px-5 py-4 border-b border-border">
           <h3 className="text-sm font-semibold">Add new agent</h3>
-          <button onClick={onClose} className="text-muted-foreground hover:text-foreground"><X className="size-4" /></button>
+          <button onClick={onClose} aria-label="Close" className="text-muted-foreground hover:text-foreground"><X className="size-4" /></button>
         </div>
         <div className="p-5 space-y-3">
           {[

@@ -1,7 +1,7 @@
 // @ts-nocheck — imported from another project with looser type settings
 import { useRef } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { Mail, Phone, Plus, Star, Users, X } from "lucide-react";
+import { Mail, Phone, Plus, Star, UserMinus, Users, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSales, salesActions, agentStats } from "@/lib/sales-store";
 import { cn } from "@/lib/utils";
@@ -23,6 +23,7 @@ export function AgentQuickView({ agentId, onClose, showFullAnalysis = true }: Pr
   if (!agent) return null;
   const s = agentStats(state, agentId);
   const agentLeads = state.leads.filter((l) => l.agentId === agentId);
+  const unassignedLeads = state.leads.filter((l) => !l.agentId);
   const agentCalls = state.calls.filter((c) => c.agentId === agentId);
 
   const handleBackdropClick = () => {
@@ -119,19 +120,46 @@ export function AgentQuickView({ agentId, onClose, showFullAnalysis = true }: Pr
 
           <div>
             <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">Assigned leads ({agentLeads.length})</div>
-            <ul className="divide-y divide-border">
-              {agentLeads.slice(-5).reverse().map((l) => (
-                <li key={l.id} className="py-2.5 flex items-center justify-between text-sm">
-                  <div>
-                    <div className="font-medium">{l.name}</div>
-                    <div className="text-[11px] text-muted-foreground">{l.source} · {l.interest}</div>
+            <ul className="divide-y divide-border max-h-72 overflow-y-auto">
+              {[...agentLeads].reverse().map((l) => (
+                <li key={l.id} className="py-2.5 flex items-center justify-between gap-2 text-sm">
+                  <div className="min-w-0">
+                    <div className="font-medium truncate">{l.name}</div>
+                    <div className="text-[11px] text-muted-foreground truncate">{l.source} · {l.interest} · {l.status}</div>
                   </div>
-                  <span className="text-xs text-muted-foreground">{l.status}</span>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="shrink-0 gap-1 text-destructive hover:text-destructive"
+                    aria-label={`Unassign ${l.name}`}
+                    onClick={() => salesActions.unassignLead(l.id)}
+                  >
+                    <UserMinus className="size-3.5" /> Unassign
+                  </Button>
                 </li>
               ))}
               {agentLeads.length === 0 && <li className="py-3 text-xs text-muted-foreground">No leads assigned.</li>}
             </ul>
           </div>
+
+          {unassignedLeads.length > 0 && (
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">Unassigned leads ({unassignedLeads.length})</div>
+              <ul className="divide-y divide-border max-h-56 overflow-y-auto">
+                {unassignedLeads.map((l) => (
+                  <li key={l.id} className="py-2.5 flex items-center justify-between gap-2 text-sm">
+                    <div className="min-w-0">
+                      <div className="font-medium truncate">{l.name}</div>
+                      <div className="text-[11px] text-muted-foreground truncate">{l.source} · {l.interest}</div>
+                    </div>
+                    <Button size="sm" variant="outline" className="shrink-0" aria-label={`Assign ${l.name}`} onClick={() => salesActions.assignLead(l.id, agentId)}>
+                      Assign
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {showFullAnalysis && (
             <Button className="w-full gap-1.5" onClick={() => navigate({ to: "/admission/agents/$id", params: { id: agentId } })}>

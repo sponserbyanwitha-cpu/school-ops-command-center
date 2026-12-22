@@ -50,12 +50,49 @@ describe("Admission agents directory", () => {
       fireEvent.change(screen.getByLabelText("Lead CSV file"), {
         target: { files: [new File(["name,phone,email,source,interest,value\nTest Lead,123,test@example.com,Referral,Grade 5,50000"], "leads.csv", { type: "text/csv" })] },
       });
+      expect(upload).not.toHaveBeenCalled();
+      await waitFor(() => expect(screen.getByRole("button", { name: "Save", exact: true })).toBeEnabled());
+      fireEvent.click(screen.getByRole("button", { name: "Save", exact: true }));
       await waitFor(() => expect(upload).toHaveBeenCalledWith([
         { name: "Test Lead", phone: "123", email: "test@example.com", source: "Referral", interest: "Grade 5", value: 50000 },
       ], "AG-101"));
     } finally {
       upload.mockRestore();
     }
+  });
+
+  it("keeps the Add agent pop-up open when the area outside it is clicked", () => {
+    render(<AgentsIndex />);
+    fireEvent.click(screen.getByRole("button", { name: "Add agent" }));
+    const popup = screen.getByRole("dialog", { name: "Add new agent" });
+    fireEvent.click(popup.parentElement);
+    expect(screen.getByRole("dialog", { name: "Add new agent" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.queryByRole("dialog", { name: "Add new agent" })).not.toBeInTheDocument();
+  });
+
+  it("closes the Upload Lead pop-up on Cancel without uploading", () => {
+    const upload = vi.spyOn(salesActions, "uploadLeads").mockImplementation(() => {});
+    try {
+      render(<AgentsIndex />);
+      fireEvent.click(screen.getByRole("button", { name: "Upload Lead", exact: true }));
+      fireEvent.click(screen.getByRole("button", { name: "Cancel", exact: true }));
+      expect(screen.queryByLabelText("Assign to agent")).not.toBeInTheDocument();
+      expect(upload).not.toHaveBeenCalled();
+    } finally {
+      upload.mockRestore();
+    }
+  });
+
+  it("unassigns a lead from the quick view and lets it be assigned again", () => {
+    salesActions.reset();
+    render(<AgentsIndex />);
+    fireEvent.click(agentRow());
+    fireEvent.click(screen.getByRole("button", { name: "Unassign Rajesh Iyer" }));
+    expect(screen.queryByRole("button", { name: "Unassign Rajesh Iyer" })).not.toBeInTheDocument();
+    expect(screen.getByText("Unassigned leads (1)")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Assign Rajesh Iyer" }));
+    expect(screen.getByRole("button", { name: "Unassign Rajesh Iyer" })).toBeInTheDocument();
   });
 
   it("opens the quick view on a single click", () => {

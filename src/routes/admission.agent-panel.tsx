@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Inbox } from "lucide-react";
 import { useMemo, useState } from "react";
 import { pageHead } from "@/lib/page-head";
 import { useSales } from "@/lib/sales-store";
@@ -100,7 +101,19 @@ function AgentPanelPage() {
         </div>
       </div>
 
-      {tab === "followup" && <FollowUpBoard key={agent.id} agent={agent} leads={agentLeads} canAdd={false} />}
+      {tab === "followup" && (
+        <FollowUpBoard
+          key={agent.id}
+          agent={agent}
+          leads={agentLeads}
+          canAdd={false}
+          actions={
+            <Button asChild size="sm" variant="outline" className="gap-1.5">
+              <Link to="/admission/applications"><Inbox className="size-4" /> Received applications</Link>
+            </Button>
+          }
+        />
+      )}
       {tab === "concession" && <AgentConcessionPanel key={agent.id} agent={agent} leads={agentLeads} />}
 
     </div>

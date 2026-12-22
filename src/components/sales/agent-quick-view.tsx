@@ -51,7 +51,7 @@ export function AgentQuickView({ agentId, onClose, showFullAnalysis = true }: Pr
   return (
     <div className="fixed inset-0 z-50 bg-foreground/40 backdrop-blur-sm" onClick={handleBackdropClick}>
       <aside
-        className="absolute right-0 top-0 h-full w-full max-w-md bg-card border-l border-border shadow-card overflow-y-auto"
+        className="absolute bottom-4 right-4 top-[var(--quick-view-top,5rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-xl border border-border bg-card shadow-card"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-5 py-4 border-b border-border sticky top-0 bg-card">

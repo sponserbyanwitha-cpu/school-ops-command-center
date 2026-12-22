@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { Inbox } from "lucide-react";
 import { useMemo, useState } from "react";
 import { pageHead } from "@/lib/page-head";
@@ -7,13 +7,14 @@ import { Section } from "@/components/ui/page";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { AgentConcessionPanel } from "@/components/sales/agent-panel/agent-concession";
+import { ReceivedApplications } from "@/components/sales/admissions/applications";
 import { FollowUpBoard } from "@/components/sales/follow-up/follow-up-board";
 import { agentPanelData } from "@/components/sales/agent-panel/demo-data";
 
 export const Route = createFileRoute("/admission/agent-panel")({
   head: pageHead(
     "Agent Panel",
-    "Every admission agent's open follow-ups and fee concession requests in one panel.",
+    "Every admission agent's open follow-ups, fee concession requests and received applications in one panel.",
   ),
   component: AgentPanelPage,
 });
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/admission/agent-panel")({
 const TABS = [
   { key: "followup", label: "Follow Up" },
   { key: "concession", label: "Fees Concession" },
+  { key: "applications", label: "Applications" },
 ] as const;
 
 type TabKey = (typeof TABS)[number]["key"];
@@ -55,7 +57,7 @@ function AgentPanelPage() {
       <div>
         <h2 className="text-lg font-bold tracking-tight">Agent Panel</h2>
         <p className="text-xs text-muted-foreground">
-          Follow-ups and fee concessions for every admission agent — pick an agent to work on their
+          Follow-ups, fee concessions and received applications for every admission agent — pick an agent to work on their
           book.
         </p>
       </div>
@@ -80,7 +82,7 @@ function AgentPanelPage() {
               </div>
             </div>
           </div>
-          <div className="flex gap-1 rounded-lg border bg-background p-1">
+          <div className="flex flex-wrap gap-1 rounded-lg border bg-background p-1">
             {TABS.map((t) => (
               <Button
                 key={t.key}
@@ -108,13 +110,14 @@ function AgentPanelPage() {
           leads={agentLeads}
           canAdd={false}
           actions={
-            <Button asChild size="sm" variant="outline" className="gap-1.5">
-              <Link to="/admission/applications"><Inbox className="size-4" /> Received applications</Link>
+            <Button size="sm" variant="outline" className="gap-1.5" onClick={() => setTab("applications")}>
+              <Inbox className="size-4" /> Received applications
             </Button>
           }
         />
       )}
       {tab === "concession" && <AgentConcessionPanel key={agent.id} agent={agent} leads={agentLeads} />}
+      {tab === "applications" && <ReceivedApplications />}
 
     </div>
   );
